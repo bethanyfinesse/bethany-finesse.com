@@ -1,10 +1,34 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import App from "./App";
+import "@fontsource/bagel-fat-one/latin-400.css";
+import "@fontsource/space-mono/latin-400.css";
+import "@fontsource/space-mono/latin-700.css";
+import "@fontsource/instrument-sans/latin-400.css";
+import "@fontsource/instrument-sans/latin-600.css";
 import "./styles.css";
+import { Router, useRoute } from "./router";
+import { Nav } from "./components/Nav";
+import { Footer } from "./components/Footer";
+import { GlassDefs } from "./components/GlassDefs";
+import { BudgetBuddy, CafeLuna, Home, NotFound } from "./pages/Pages";
+
+function Routes() {
+  const { path } = useRoute();
+  const p = path.replace(/\/+$/, "") || "/";
+  const page = p === "/" ? <Home /> : p === "/work/cafe-luna" ? <CafeLuna /> : p === "/projects/budget-buddy" ? <BudgetBuddy /> : <NotFound />;
+  return (
+    <div className="page">
+      <GlassDefs />
+      <a href="#main" className="skip">skip to content</a>
+      <Nav />
+      <main id="main" key={p} className="route">{page}</main>
+      <Footer />
+    </div>
+  );
+}
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <App />
+    <Router><Routes /></Router>
   </React.StrictMode>
 );

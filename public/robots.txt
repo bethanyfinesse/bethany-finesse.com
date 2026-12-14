@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bethanyfinesse.com/sitemap.xml

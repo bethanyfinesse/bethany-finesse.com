@@ -1,48 +1,34 @@
-# bethany.com
+# bethanyfinesse.com
 
-Bethany Finesse's portfolio + résumé site. One long scroll, one continuous velvet background:
+Bethany Finesse's portfolio + résumé site. One long scroll:
+**landing → about → what i do → designs → projects → let's talk**, plus two case-study pages
+(`/work/cafe-luna`, `/projects/budget-buddy`).
 
-**landing → about → what i do → designs → projects → let's talk**
+React + TypeScript + Vite. Fonts are self-hosted (Bagel Fat One + Space Mono), so there's nothing external to load.
 
-Built with React + TypeScript + Vite. Design source: Figma file, page "SITE — one long scroll (final order)".
-
-## Run it
-
+## run it
 ```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build in /dist
+npm install      # once
+npm run dev      # → http://localhost:5173
 ```
 
-## Where things live
+## the only things left to do
+1. **Add pictures**: see [`public/images/IMAGES.md`](public/images/IMAGES.md) for every filename.
+2. **Check your links**: in `src/content.ts`, replace the guessed email, LinkedIn and Instagram.
+3. **Add `public/resume.pdf`.**
 
-| What | Where |
-| --- | --- |
-| All copy (bio, roles, projects, links) | `src/content.ts` |
-| Colors, fonts, spacing | top of `src/styles.css` (`:root`) |
-| Each section | `src/sections/*.tsx` |
-| Nav (pinned, selector follows the section on screen) | `src/components/Nav.tsx` |
-| The olive selector | `src/components/Selector.tsx` |
-| Chrome devices | `src/components/Device.tsx` |
+## put it online (Netlify — recommended, the contact form works with zero setup)
+1. Push to GitHub: `git add -A && git commit -m "production site" && git push`
+2. Go to app.netlify.com → **Add new site → Import from Git** → pick `bethany-finesse.com`.
+   The build settings are already in `netlify.toml` (build `npm run build`, publish `dist`).
+3. Messages from the contact form show up under **Site → Forms**. Turn on email notifications there.
+4. **Domain management** → add `bethanyfinesse.com`.
 
-## Images to drop in `/public`
+Vercel also works (`vercel.json` is included). The form would then need a service like Formspree:
+set `VITE_FORM_ENDPOINT` to its URL in the Vercel environment variables.
 
-Export these from Figma (PNG, transparent where it's a cutout):
-
-- `images/texture.jpg`: the velvet background (tiles down the page)
-- `images/hero.png`: landing photo
-- `images/about.png`: about photo
-- `images/phone.png`: hanging phone + cord
-- `images/badge-lanyard.png`: badge lanyard + clasp
-- `images/cafe-luna-before.png`, `images/cafe-luna-after.png`: before/after slider
-- `images/designs/<slug>.png`: one per design (`tour-posters`, `cafe-luna`, `bloom-studio`, `budget-buddy-app`)
-- `images/stickers/`: `zebra-star.png`, `leopard-star.png`, `burgundy-button.png`, `trophy.png`
-- `resume.pdf`: your résumé
-
-## To do
-
-- [ ] Real email + social links in `src/content.ts`
-- [ ] Reply time ("[ x days ]")
-- [ ] Contact form: create a free Formspree (or similar) form, put its URL in a `.env` file as `VITE_FORM_ENDPOINT=...`
-- [ ] Case study pages (`/case-study/cafe-luna`, Budget Buddy)
-- [ ] Real logos in the skills row
+## where things live
+- `src/content.ts`: every word, link, job, project
+- `src/sections/`: one file per section
+- `src/pages/Pages.tsx`: case-study pages + 404
+- `src/styles.css`: all styling + animations (respects "reduce motion")

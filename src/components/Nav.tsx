@@ -1,38 +1,63 @@
-import { useEffect, useState } from "react";
-import { SECTIONS } from "../content";
-import { Selector } from "./Selector";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { NAV } from "../content";
+import { Link, useRoute } from "../router";
+import { useActiveSection } from "../hooks/useReveal";
 
-/** Pinned nav. The selector follows whichever section is on screen. */
+/** Pinned nav. On the home page the olive selector glides to whichever section is on screen. */
 export function Nav() {
-  const [active, setActive] = useState<string | null>(null);
+  const { path } = useRoute();
+  const home = path === "/";
+  const active = useActiveSection([...NAV.map((n) => n.id), "lets-talk"], home);
+  const routeActive = path.startsWith("/work") ? "designs" : path.startsWith("/projects") ? "projects" : "";
+  const current = home ? active : routeActive;
+
+  const links = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const wrap = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState<{ x: number; w: number } | null>(null);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useLayoutEffect(() => {
+    const el = current ? links.current[current] : null;
+    if (!el || !wrap.current) { setBox(null); return; }
+    const a = el.getBoundingClientRect(), b = wrap.current.getBoundingClientRect();
+    setBox({ x: a.left - b.left, w: a.width });
+  }, [current]);
 
   useEffect(() => {
-    const ids = [...SECTIONS.map((s) => s.id), "lets-talk"];
-    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    const io = new IntersectionObserver(
-      (entries) => {
-        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (vis) setActive(vis.target.id);
-      },
-      { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.25, 0.5] }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
+  useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; }, [open]);
 
   return (
-    <header className="nav">
-      <a href="#top" className="nav__logo" aria-label="Bethany Finesse — back to top">BF</a>
-      <nav className="nav__links" aria-label="sections">
-        {SECTIONS.map((s) =>
-          active === s.id ? (
-            <Selector key={s.id}><a href={`#${s.id}`} aria-current="true" className="nav__link is-active">{s.label}</a></Selector>
-          ) : (
-            <a key={s.id} href={`#${s.id}`} className="nav__link">{s.label}</a>
-          )
-        )}
-      </nav>
-      <a href="#lets-talk" className={`btn btn--primary nav__cta ${active === "lets-talk" ? "is-active" : ""}`}>let's talk →</a>
+    <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
+      <Link to="/#top" className="nav__logo" aria-label="Bethany Finesse — home">BF</Link>
+
+      <div className="nav__links" ref={wrap}>
+        {NAV.map((n) => (
+          <Link key={n.id} to={`/#${n.id}`} ref={(el: HTMLAnchorElement | null) => (links.current[n.id] = el)}
+            className={`nav__link ${current === n.id ? "is-on" : ""}`} aria-current={current === n.id ? "true" : undefined}>
+            {n.label}
+          </Link>
+        ))}
+        <span className="nav__sel" style={box ? { transform: `translateX(${box.x - 8}px)`, width: box.w + 16, opacity: 1 } : { opacity: 0 }} aria-hidden>
+          <i className="h tl" /><i className="h tr" /><i className="h bl" /><i className="h br" />
+        </span>
+      </div>
+
+      <Link to="/#lets-talk" className={`btn btn--primary nav__cta ${current === "lets-talk" ? "is-on" : ""}`}>let's talk <span className="arr" aria-hidden>→</span></Link>
+
+      <button className="nav__burger" aria-label={open ? "close menu" : "open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span /><span />
+      </button>
+      <div className={`nav__sheet ${open ? "is-open" : ""}`} onClick={() => setOpen(false)}>
+        {NAV.map((n, i) => (
+          <Link key={n.id} to={`/#${n.id}`} style={{ transitionDelay: `${open ? 80 + i * 60 : 0}ms` }}>{n.label}</Link>
+        ))}
+        <Link to="/#lets-talk" className="btn btn--primary" style={{ transitionDelay: `${open ? 340 : 0}ms` }}>let's talk <span className="arr" aria-hidden>→</span></Link>
+      </div>
     </header>
   );
 }

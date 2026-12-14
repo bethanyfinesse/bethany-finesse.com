@@ -1,0 +1,162 @@
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { BUDGET_BUDDY, CAFE_LUNA, CONTACT } from "../content";
+import { Img, Sticker, useInk } from "../components/ui";
+import { Link } from "../router";
+import { useReveal } from "../hooks/useReveal";
+import { Landing } from "../sections/Landing";
+import { About } from "../sections/About";
+import { WhatIDo } from "../sections/WhatIDo";
+import { Designs } from "../sections/Designs";
+import { Projects } from "../sections/Projects";
+import { LetsTalk } from "../sections/LetsTalk";
+
+const setTitle = (t: string) => { document.title = t; };
+
+export function Home() {
+  useEffect(() => setTitle("Bethany Finesse — designer + developer"), []);
+  useReveal();
+  return (
+    <>
+      <Landing />
+      <About />
+      <WhatIDo />
+      <Designs />
+      <Projects />
+      <LetsTalk />
+    </>
+  );
+}
+
+/* ── Case studies: one shared layout so every case study feels like the rest of the site ── */
+type Tab = { key: string; label: string; title?: string; body: string };
+/** a see-through glass folder: one rounded shape with a tab on top (drawn to the exact size, so no sharp corners) */
+function Folder({ label, children }: { label: ReactNode; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [d, setD] = useState("");
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const draw = () => {
+      const w = el.offsetWidth, h = el.offsetHeight, th = 46, r = 26, tx = 28, tw = Math.min(300, w * 0.55);
+      setD(`M0 ${th + r} Q0 ${th} ${r} ${th} L${tx} ${th} C${tx + 14} ${th} ${tx + 10} 0 ${tx + 30} 0 L${tx + tw - 30} 0 C${tx + tw - 10} 0 ${tx + tw - 14} ${th} ${tx + tw} ${th} L${w - r} ${th} Q${w} ${th} ${w} ${th + r} L${w} ${h - r} Q${w} ${h} ${w - r} ${h} L${r} ${h} Q0 ${h} 0 ${h - r} Z`);
+    };
+    draw();
+    const ro = new ResizeObserver(draw);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div className="folder2" ref={ref} style={d ? { clipPath: `path("${d}")` } : undefined}>
+      <svg className="folder2__line" aria-hidden focusable="false"><path d={d} /></svg>
+      <span className="folder2__tab">{label}</span>
+      <div className="folder2__body">{children}</div>
+    </div>
+  );
+}
+
+function CaseStudy(props: {
+  back: { to: string; label: string };
+  title: string; meta: string; summary: string; chips: string[];
+  cta: ReactNode; links?: ReactNode;
+  tabs: Tab[]; startTab?: number;
+  media: "device" | "browser"; shots: (tab: number) => string[]; url?: string;
+  sticker?: string;
+}) {
+  const [tab, setTab] = useState(props.startTab ?? 0);
+  const [shot, setShot] = useState(0);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  useInk(tabsRef, tab);
+  const shots = props.shots(tab);
+  const t = props.tabs[tab];
+  useEffect(() => setShot(0), [tab]);
+  return (
+    <section className="cs" aria-label={`${props.title} case study`}>
+      <div className="cs__side" data-reveal>
+        <Link to={props.back.to} className="link">← {props.back.label}</Link>
+        <h1 className="glass glass--maroon title cs__title">{props.title}</h1>
+        <p className="cs__meta">{props.meta}</p>
+        <p className="body">{props.summary}</p>
+        <div className="row cs__chips">{props.chips.map((c) => <span key={c} className="chip">{c}</span>)}</div>
+        <div className="row">{props.cta}{props.links}</div>
+      </div>
+
+      <div className="cs__main" data-reveal>
+        <Folder label={<>case study · <b>{props.title.toLowerCase()}</b></>}>
+          <div className="cs__media">
+            {props.media === "device" ? (
+              <div className="cs__shot"><Img key={shots[shot]} src={shots[shot]} alt={`${t.label} ${shot + 1}`} className="fade-in" fallback="frame" /></div>
+            ) : (
+              <div className="browser">
+                <div className="browser__bar" aria-hidden><i /><i /><i /><span className="browser__url">{props.url}</span></div>
+                <div className="browser__screen"><Img key={shots[shot]} src={shots[shot]} alt={`${props.title} screen ${shot + 1}`} className="fade-in" /></div>
+              </div>
+            )}
+            <div className="browser__dots" role="tablist" aria-label="images">
+              {shots.map((src, n) => (
+                <button key={src} role="tab" aria-selected={n === shot} aria-label={`image ${n + 1}`} className={`dot ${n === shot ? "is-on" : ""}`} onClick={() => setShot(n)} />
+              ))}
+            </div>
+          </div>
+
+          <div className="switcher cs__tabs" role="tablist" aria-label="case study chapters" ref={tabsRef}>
+            <span className="ink" aria-hidden />
+            {props.tabs.map((x, i) => (
+              <button key={x.key} role="tab" aria-selected={i === tab} className={`switcher__tab ${i === tab ? "is-on" : ""}`} onClick={() => setTab(i)}>
+                0{i + 1} {x.label.replace(/^0\d\s/, "")}
+              </button>
+            ))}
+            <span className="switcher__spacer" />
+            <span className="switcher__count">0{tab + 1}/0{props.tabs.length}</span>
+          </div>
+          <div className="cs__text slide" key={t.key} role="tabpanel">
+            <h2 className="panel__title">{t.title ?? t.label}</h2>
+            <p className="body">{t.body}</p>
+            {tab < props.tabs.length - 1 && <button className="link" onClick={() => setTab(tab + 1)}>next: {props.tabs[tab + 1].label.replace(/^0\d\s/, "")} <span className="arr" aria-hidden>→</span></button>}
+          </div>
+        </Folder>
+      </div>
+      {props.sticker && <Sticker name={props.sticker} className="float cs__sticker" />}
+    </section>
+  );
+}
+
+export function CafeLuna() {
+  useEffect(() => setTitle("Café Luna — case study · Bethany Finesse"), []);
+  useReveal();
+  return (
+    <CaseStudy
+      back={{ to: "/#designs", label: "all designs" }}
+      title={CAFE_LUNA.title} meta={CAFE_LUNA.meta} summary={CAFE_LUNA.summary} chips={CAFE_LUNA.chips}
+      cta={<Link to="/?topic=a%20website%20redesign#lets-talk" className="btn btn--primary" onClick={() => sessionStorage.setItem("topic", "a website redesign")}>want one like this? <span className="arr" aria-hidden>→</span></Link>}
+      tabs={CAFE_LUNA.tabs} startTab={0}
+      media="device" shots={(i) => [1, 2, 3].map((n) => `/images/case-studies/cafe-luna-${CAFE_LUNA.tabs[i].key}-${n}.png`)}
+      sticker="ivory-hibiscus"
+    />
+  );
+}
+
+export function BudgetBuddy() {
+  useEffect(() => setTitle("Budget Buddy — project · Bethany Finesse"), []);
+  useReveal();
+  return (
+    <CaseStudy
+      back={{ to: "/#projects", label: "all projects" }}
+      title={BUDGET_BUDDY.title} meta="app · 2026" summary={BUDGET_BUDDY.summary} chips={BUDGET_BUDDY.tags}
+      cta={<a className="btn btn--primary" href={CONTACT.github} target="_blank" rel="noreferrer">view the code <span className="arr" aria-hidden>↗</span></a>}
+      tabs={BUDGET_BUDDY.tabs}
+      media="browser" url="budget-buddy.app" shots={() => [1, 2, 3, 4].map((n) => `/images/projects/budget-buddy-${n}.png`)}
+      sticker="zebra-star"
+    />
+  );
+}
+
+export function NotFound() {
+  useEffect(() => setTitle("not found · Bethany Finesse"), []);
+  return (
+    <section className="nf">
+      <h1 className="glass glass--maroon">404</h1>
+      <p className="body">this page wandered off. let's get you home.</p>
+      <Link to="/" className="btn btn--primary">← back home</Link>
+    </section>
+  );
+}

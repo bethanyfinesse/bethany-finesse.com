@@ -1,176 +1,205 @@
-import { useEffect, useState } from "react";
-import { ABOUT_SLIDES, AWARDS, BIO, CONTACT, EXPERIENCE, LEADERSHIP, NOW, SCHOOL, TOOLS } from "../content";
-import { Selector } from "../components/Selector";
-import { Device } from "../components/Device";
+import { useEffect, useRef, useState } from "react";
+import { ABOUT_SLIDES, AWARDS, BIO, CONTACT, EXPERIENCE, LEADERSHIP, NOW, SCHOOL } from "../content";
+import { Device, Img, Sticker, Squiggle, useInk } from "../components/ui";
+import { Link } from "../router";
 
-const WORDS: Record<(typeof ABOUT_SLIDES)[number], string> = { hi: "hi", experience: "Experience", leadership: "Leadership", awards: "Awards" };
-
-/** Squiggly title: the word, last letter stretched, riding a sine wave. */
-function Squiggle({ word }: { word: string }) {
-  const letters = (word + word.slice(-1).repeat(40)).split("");
+function Hi() {
   return (
-    <div className="squiggle glass-title glass-title--olive" aria-label={word} role="heading" aria-level={2}>
-      {letters.map((c, i) => (
-        <span key={i} aria-hidden style={{ transform: `translateY(${Math.sin(i / 3.2) * 14}px)` }}>{c}</span>
-      ))}
+    <div className="hi">
+      <h3 className="hi__title glass glass--maroon"><span>i'm</span><span>Bethany</span></h3>
+      <p className="body">{BIO}</p>
+      <p className="now">{NOW}</p>
+      <div className="row">
+        <a className="btn btn--primary" href={CONTACT.resume} download>résumé.pdf <span className="arr" aria-hidden>↓</span></a>
+        <a className="link" href={CONTACT.linkedin} target="_blank" rel="noreferrer">linkedin <span className="arr" aria-hidden>↗</span></a>
+        <Link className="link link--pink" to="/#what-i-do">what i do <span className="arr" aria-hidden>→</span></Link>
+      </div>
+    </div>
+  );
+}
+
+function Experience({ open, setOpen }: { open: number; setOpen: (i: number) => void }) {
+  return (
+    <div className="exp">
+      {EXPERIENCE.map((e, i) =>
+        i === open ? (
+          <div key={e.title} className="panel pop">
+            <span className="chip chip--pink">{e.dates}</span>
+            <h4 className="panel__title">{e.title}</h4>
+            <p className="org">{e.org}</p>
+            <p className="body">{e.blurb}</p>
+            <div className="row panel__tools" aria-label="tools i used">{e.tools.map((t) => <span key={t} className="chip">{t}</span>)}</div>
+          </div>
+        ) : (
+          <button key={e.title} className="row-item" onClick={() => setOpen(i)} aria-expanded="false">
+            <span><span className="row-item__title">{e.title}</span><span className="org">{e.org} · {e.dates}</span></span>
+            <span className="plus" aria-hidden>+</span>
+          </button>
+        )
+      )}
+      <p className="small exp__school"><b className="pink">education</b>&nbsp; {SCHOOL}</p>
+    </div>
+  );
+}
+
+/** ID badge: one real photo. The velvet lanyard sweeps in from the left edge of the page, through the ring and clasp, into the slot */
+function Badge({ job }: { job: number }) {
+  const j = EXPERIENCE[job];
+  const words = j.title.split(" ");
+  return (
+    <div className="badge">
+      <Img src="/images/badge.png" alt="" className="badge__img" fallback="frame" />
+      <div className="badge__card" key={job}>
+        {words.length > 2 && <p className="badge__l1">{words[0]}</p>}
+        <p className="badge__l2">{words.length > 2 ? words.slice(1, -1).join(" ") : words[0]}</p>
+        <p className="badge__l3">{words.length > 1 ? words[words.length - 1] : ""}<i className="dot" /></p>
+        <Img src="/images/about.webp" alt="" className="badge__photo" fallback="frame" />
+        <p className="badge__name"><span>bethany finesse</span></p>
+        <p className="badge__post">{j.org} · {j.dates}</p>
+      </div>
+    </div>
+  );
+}
+
+/* leadership + awards: text lives on the right; the matching pictures sit on the left (see OrgGallery / AwardShowcase) */
+function Leadership({ org, setOrg }: { org: number; setOrg: (i: number) => void }) {
+  const o = LEADERSHIP[org];
+  return (
+    <div className="lead">
+      {LEADERSHIP.map((l, i) =>
+        i === org ? (
+          <div key={l.key} className="panel pop">
+            <span className="chip chip--pink">0{i + 1} · {l.caption}</span>
+            <h4 className="panel__title">{o.org}</h4>
+            <p className="org">{o.meta}</p>
+            {o.roles.map((r) => (
+              <p key={r.role} className="body lead__role"><b>{r.role}</b> <span className="pink small">· {r.dates}</span><br />{r.text}</p>
+            ))}
+          </div>
+        ) : (
+          <button key={l.key} className="row-item" onClick={() => setOrg(i)}>
+            <span><span className="row-item__title">{l.org}</span><span className="org">{l.meta}</span></span>
+            <span className="plus" aria-hidden>+</span>
+          </button>
+        )
+      )}
+    </div>
+  );
+}
+
+function Awards({ open, setOpen }: { open: number; setOpen: (i: number) => void }) {
+  return (
+    <div className="awards">
+      {AWARDS.map((a, i) =>
+        i === open ? (
+          <div key={a.name} className="panel pop">
+            <span className="chip chip--pink">{a.badge}</span>
+            <h4 className="panel__title">{a.name}</h4>
+            <p className="org">{a.event}</p>
+            <p className="body">{a.text}</p>
+            <div className="row">{a.stack.map((s) => <span key={s} className="chip">{s}</span>)}</div>
+          </div>
+        ) : (
+          <button key={a.name} className="row-item" onClick={() => setOpen(i)}>
+            <span><span className="row-item__title">{a.name}</span><span className="org">{a.badge} · {a.event}</span></span>
+            <span className="plus" aria-hidden>+</span>
+          </button>
+        )
+      )}
+    </div>
+  );
+}
+
+/** left column, leadership: the org's photos, swapping with the org you pick on the right */
+function OrgGallery({ org }: { org: number }) {
+  const [photo, setPhoto] = useState(0);
+  const o = LEADERSHIP[org];
+  useEffect(() => setPhoto(0), [org]);
+  return (
+    <figure className="org-gallery surface pop" key={o.key}>
+      <div className="org-gallery__frame">
+        <Img key={`${o.key}${photo}`} src={`/images/leadership/${o.key}-${photo + 1}.jpg`} alt={`${o.org} photo ${photo + 1}`} className="fade-in" fallback="frame" />
+      </div>
+      <figcaption className="org-gallery__bar">
+        <span className="meta">{o.org} · {photo + 1} / 4</span>
+        <span className="org-gallery__nav">
+          <button className="arrow arrow--sm" onClick={() => setPhoto((photo + 3) % 4)} aria-label="previous photo">←</button>
+          <button className="arrow arrow--sm" onClick={() => setPhoto((photo + 1) % 4)} aria-label="next photo">→</button>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/** left column, awards: the winning build on its device */
+function AwardShowcase({ open }: { open: number }) {
+  const a = AWARDS[open];
+  return (
+    <div className={`award-show award-show--${a.device} pop`} key={a.slug}>
+      <Device kind={a.device} src={`/images/projects/${a.slug}.png`} label={a.name} />
     </div>
   );
 }
 
 export function About() {
   const [slide, setSlide] = useState(0);
-  const [openJob, setOpenJob] = useState(0);
+  const [job, setJob] = useState(0);
   const [org, setOrg] = useState(0);
   const [award, setAward] = useState(0);
-  const key = ABOUT_SLIDES[slide];
+  const ref = useRef<HTMLElement>(null);
+  const tabs = useRef<HTMLDivElement>(null);
+  const key = ABOUT_SLIDES[slide].key;
+  const go = (n: number) => setSlide(Math.max(0, Math.min(ABOUT_SLIDES.length - 1, n)));
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const sec = document.getElementById("about")?.getBoundingClientRect();
-      if (!sec || sec.top > window.innerHeight / 2 || sec.bottom < window.innerHeight / 2) return;
+      const r = ref.current?.getBoundingClientRect();
+      if (!r || r.top > innerHeight * 0.5 || r.bottom < innerHeight * 0.5) return;
+      if ((e.target as HTMLElement)?.closest("input,textarea")) return;
       if (e.key === "ArrowRight") setSlide((s) => Math.min(3, s + 1));
       if (e.key === "ArrowLeft") setSlide((s) => Math.max(0, s - 1));
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
   }, []);
 
-  const job = EXPERIENCE[openJob];
-
+  useInk(tabs, slide);
   return (
-    <section id="about" className="about" aria-label="about">
-      <Squiggle word={WORDS[key]} />
+    <section id="about" className="about" ref={ref} aria-label="about">
+      <Squiggle word={ABOUT_SLIDES[slide].word} key={key} />
       <div className="about__grid">
-        {/* LEFT: photo (hi/leadership/awards) or badge (experience) */}
-        <div className="about__left">
-          {key === "experience" ? (
-            <div className="badge">
-              <img className="badge__lanyard" src="/images/badge-lanyard.png" alt="" aria-hidden />
-              <div className="badge__card">
-                <p className="badge__l1">{job.title.split(" ")[0]}</p>
-                <p className="badge__l2">{job.title.split(" ").slice(1, -1).join(" ") || job.title}</p>
-                <p className="badge__l3">{job.title.split(" ").slice(-1)}<i className="dot" /></p>
-                <img className="badge__photo" src="/images/about.png" alt="" />
-                <p className="badge__name">bethany finesse</p>
-                <p className="badge__post">{job.org} · {job.dates}</p>
-              </div>
+        <div className="about__left" data-reveal>
+          {key === "experience" && <Badge job={job} />}
+          {key === "hi" && (
+            <div className="about__photo-sel">
+              <Img src="/images/about.webp" alt="Bethany" className="about__photo" fallback="frame" />
             </div>
-          ) : (
-            <Selector tag="meeeeee"><img className="about__photo" src="/images/about.png" alt="Bethany" /></Selector>
           )}
+          {key === "leadership" && <OrgGallery org={org} />}
+          {key === "awards" && <AwardShowcase open={award} />}
+          {key === "awards" && <Sticker name="trophy" className="about__trophy" />}
+          {key === "hi" && <Sticker name="pressed-flowers" className="about__flower" />}
         </div>
 
-        {/* RIGHT */}
-        <div className="about__right">
-          <div className="switcher" role="tablist" aria-label="about slides">
+        <div className="about__right" data-reveal>
+          <div className="switcher" role="tablist" aria-label="about" ref={tabs}>
+            <span className="ink" aria-hidden />
             {ABOUT_SLIDES.map((s, i) => (
-              <button key={s} role="tab" aria-selected={i === slide} className={`switcher__tab ${i === slide ? "is-active" : ""}`} onClick={() => setSlide(i)}>
-                0{i + 1} {s}
+              <button key={s.key} role="tab" aria-selected={i === slide} className={`switcher__tab ${i === slide ? "is-on" : ""}`} onClick={() => go(i)}>
+                0{i + 1} {s.key}
               </button>
             ))}
             <span className="switcher__spacer" />
             <span className="switcher__count">0{slide + 1}/04</span>
-            <button className="switcher__arrow" aria-label="previous" disabled={slide === 0} onClick={() => setSlide(slide - 1)}>←</button>
-            <button className="switcher__arrow" aria-label="next" disabled={slide === 3} onClick={() => setSlide(slide + 1)}>→</button>
+            <button className="switcher__arrow" aria-label="previous" disabled={slide === 0} onClick={() => go(slide - 1)}>←</button>
+            <button className="switcher__arrow" aria-label="next" disabled={slide === 3} onClick={() => go(slide + 1)}> <span className="arr" aria-hidden>→</span></button>
           </div>
-
-          {key === "hi" && (
-            <div className="slide">
-              <h3 className="hi__title glass-title glass-title--maroon"><span>i'm</span><span>Bethany</span></h3>
-              <p className="body">{BIO}</p>
-              <p className="now">{NOW}</p>
-              <div className="row">
-                <a className="btn btn--primary" href={CONTACT.resume} download>résumé.pdf ↓</a>
-                <a className="link" href={CONTACT.linkedin}>linkedin ↗</a>
-                <a className="link link--pink" href="#what-i-do">what i do →</a>
-              </div>
-            </div>
-          )}
-
-          {key === "experience" && (
-            <div className="slide">
-              {EXPERIENCE.map((e, i) =>
-                i === openJob ? (
-                  <Selector key={e.title} tag={`${e.org} · ${i === 0 ? "now" : e.dates}`} className="block">
-                    <div className="panel">
-                      <span className="chip chip--pink">{e.dates}</span>
-                      <h4 className="panel__title">{e.title}</h4>
-                      <p className="org">{e.org}</p>
-                      <p className="body">{e.blurb}</p>
-                    </div>
-                  </Selector>
-                ) : (
-                  <button key={e.title} className="row-item" onClick={() => setOpenJob(i)}>
-                    <span><span className="row-item__title">{e.title}</span><span className="org">{e.org} · {e.dates}</span></span>
-                    <span className="plus">+</span>
-                  </button>
-                )
-              )}
-              <p className="small"><b className="pink">school</b> {SCHOOL}</p>
-              <p className="small"><b className="pink">skills + tools</b> <span className="muted">hover a logo to see where i used it</span></p>
-              <ul className="tools">
-                {TOOLS.map((t) => <li key={t} title={t} className="tool">{t.slice(0, 2)}</li>)}
-              </ul>
-            </div>
-          )}
-
-          {key === "leadership" && (
-            <div className="slide">
-              <div className="leadership is-showing">
-                <div className="gallery">
-                  <div className="gallery__stack" />
-                  <div className="gallery__stack gallery__stack--2" />
-                  <div className="gallery__main">[ photo ]</div>
-                  <div className="gallery__thumbs">{[0, 1, 2, 3].map((n) => <span key={n} className={n === 0 ? "is-on" : ""} />)}</div>
-                  <p className="pink small">01 {LEADERSHIP[org].caption} · 1 / 12</p>
-                </div>
-                <div>
-                  <h4 className="lead__org">{LEADERSHIP[org].org}</h4>
-                  <p className="org">{LEADERSHIP[org].meta}</p>
-                  <div className="row">{LEADERSHIP[org].chips.map((c) => <span key={c} className="chip chip--glass">{c}</span>)}</div>
-                  {LEADERSHIP[org].roles.map((r) => (
-                    <p key={r.role} className="body"><b>{r.role}</b> <span className="pink small">{r.dates}</span><br />{r.text}</p>
-                  ))}
-                  <a className="btn btn--primary" href="#">see all photos ↗</a>
-                </div>
-                <span className="leadership__tag">{LEADERSHIP[org].org.toLowerCase()} · showing</span>
-              </div>
-              {LEADERSHIP.map((l, i) => i !== org && (
-                <button key={l.org} className="row-item" onClick={() => setOrg(i)}>
-                  <span><span className="row-item__title">0{i + 1} {l.org}</span><span className="org">{l.meta}</span></span>
-                  <span className="plus">+</span>
-                </button>
-              ))}
-            </div>
-          )}
-
-          {key === "awards" && (
-            <div className="slide">
-              {AWARDS.map((a, i) =>
-                i === award ? (
-                  <Selector key={a.name} tag={`${a.name.toLowerCase()} · ${a.badge}`} className="block">
-                    <div className="panel panel--split">
-                      <div>
-                        <span className="chip chip--pink">{a.badge}</span>
-                        <h4 className="panel__title">{a.name}</h4>
-                        <p className="org">{a.event}</p>
-                        <p className="body">{a.text}</p>
-                        <div className="row">{a.stack.map((s) => <span key={s} className="chip">{s}</span>)}</div>
-                        <a className="link" href="#">see it ↗</a>
-                      </div>
-                      <Device kind={a.device} label={a.name.toLowerCase()} className="panel__device" />
-                    </div>
-                  </Selector>
-                ) : (
-                  <button key={a.name} className="row-item" onClick={() => setAward(i)}>
-                    <span><span className="row-item__title">{a.name}</span><span className="org">{a.badge} · {a.event}</span></span>
-                    <span className="plus">+</span>
-                  </button>
-                )
-              )}
-              <img className="trophy" src="/images/stickers/trophy.png" alt="" aria-hidden />
-            </div>
-          )}
+          <div className="slide" key={key} role="tabpanel">
+            {key === "hi" && <Hi />}
+            {key === "experience" && <Experience open={job} setOpen={setJob} />}
+            {key === "leadership" && <Leadership org={org} setOrg={setOrg} />}
+            {key === "awards" && <Awards open={award} setOpen={setAward} />}
+          </div>
         </div>
       </div>
     </section>
