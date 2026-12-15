@@ -1,13 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { BUDGET_BUDDY, CAFE_LUNA, CONTACT } from "../content";
+import { BUDGET_BUDDY, CAFE_LUNA, CONTACT, WORK, type WorkProject } from "../content";
 import { Img, Sticker, useInk } from "../components/ui";
+import { ProjectMockup } from "../components/ProjectMockup";
+import { projectDemos } from "../components/ProjectDemo";
+import { ProjectWalkthrough } from "../components/ProjectWalkthrough";
 import { Link } from "../router";
 import { useReveal } from "../hooks/useReveal";
 import { Landing } from "../sections/Landing";
 import { About } from "../sections/About";
 import { WhatIDo } from "../sections/WhatIDo";
-import { Designs } from "../sections/Designs";
-import { Projects } from "../sections/Projects";
+import { Work } from "../sections/Work";
 import { LetsTalk } from "../sections/LetsTalk";
 
 const setTitle = (t: string) => { document.title = t; };
@@ -20,8 +22,7 @@ export function Home() {
       <Landing />
       <About />
       <WhatIDo />
-      <Designs />
-      <Projects />
+      <Work />
       <LetsTalk />
     </>
   );
@@ -51,6 +52,92 @@ function Folder({ label, children }: { label: ReactNode; children: ReactNode }) 
       <span className="folder2__tab">{label}</span>
       <div className="folder2__body">{children}</div>
     </div>
+  );
+}
+
+export function FeaturedCaseStudy({ project }: { project: WorkProject }) {
+  const { name, kind, description, contribution, tags, challenge, design, chapters, display } = project;
+  const Demo = projectDemos[project.slug];
+  const next = WORK[(WORK.indexOf(project) + 1) % WORK.length];
+  useEffect(() => setTitle(`${name} — case study · Bethany Finesse`), [name]);
+  useReveal([project.slug]);
+
+  return (
+    <article className="featured-case" aria-labelledby="featured-case-title">
+      <header className="featured-case__header" data-reveal>
+        <Link to="/#work" className="link">← featured work</Link>
+        <h1 id="featured-case-title" className="glass glass--maroon title cs__title">{name}</h1>
+        <p className="cs__meta">{kind}</p>
+        <p className="body">{description}</p>
+        {contribution && <p className="small featured-case__contribution">{contribution}</p>}
+        <div className="row cs__chips">{tags.map((tag) => <span key={tag} className="chip">{tag}</span>)}</div>
+        {Demo && <a href="#try-prototype" className="link">Try the prototype ↓</a>}
+      </header>
+      <figure className="featured-case__cover" data-reveal>
+        <ProjectMockup project={project} hero />
+        <figcaption>{name} · hackathon prototype</figcaption>
+      </figure>
+      <section className="featured-case__section featured-case__brief" aria-labelledby="featured-brief-title" data-reveal>
+        <div>
+          <h2 id="featured-brief-title">The hackathon brief</h2>
+          <p className="cs__meta">{challenge.event}</p>
+        </div>
+        <p className="body">{challenge.prompt}</p>
+      </section>
+      <section className="featured-case__section" aria-labelledby="featured-design-title" data-reveal>
+        <p className="featured-case__eyebrow">Design direction</p>
+        <h2 id="featured-design-title">{design.title}</h2>
+        <p className="body">{design.rationale}</p>
+        <div className="featured-case__design">
+          <div className="featured-case__specimen surface">
+            <h3>Color palette</h3>
+            <ul className="featured-case__swatches">
+              {design.colors.map(({ name: colorName, hex }) => (
+                <li key={hex}>
+                  <span className="featured-case__swatch" style={{ backgroundColor: hex }} aria-hidden />
+                  <strong>{colorName}</strong>
+                  <code>{hex}</code>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="featured-case__specimen surface">
+            <h3>Typography</h3>
+            {design.typography.map(({ name: fontName, use, family, sample, specimen }) => (
+              <div key={fontName} className="featured-case__type">
+                {specimen
+                  ? <Img className="featured-case__type-sample" src={specimen} alt={sample} />
+                  : <span style={{ fontFamily: family }}>{sample}</span>}
+                <p><strong>{fontName}</strong> · {use}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      {Demo && (
+        <section className="featured-case__section project-demo-section" id="try-prototype" aria-labelledby="project-demo-title">
+          <h2 id="project-demo-title">Try the prototype</h2>
+          <Demo />
+        </section>
+      )}
+      <section className="featured-case__section" aria-labelledby="featured-walkthrough-title">
+        <h2 id="featured-walkthrough-title" data-reveal>Prototype walkthrough</h2>
+        {display === "extension" && <p className="body">The walkthrough uses screens recreated from the hackathon recording. The original frames are linked at each step.</p>}
+        <ProjectWalkthrough project={project} />
+        <div className="featured-case__chapters">
+          {chapters.map(({ title, body }) => (
+            <div key={title} className="featured-case__chapter">
+              <h3 className="panel__title">{title}</h3>
+              <p className="body">{body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <footer className="featured-case__next">
+        <Link to="/#work" className="link">← All featured work</Link>
+        <Link to={`/work/${next.slug}`} className="link">Next · {next.name} →</Link>
+      </footer>
+    </article>
   );
 }
 
@@ -125,7 +212,7 @@ export function CafeLuna() {
   useReveal();
   return (
     <CaseStudy
-      back={{ to: "/#designs", label: "all designs" }}
+      back={{ to: "/#work", label: "all work" }}
       title={CAFE_LUNA.title} meta={CAFE_LUNA.meta} summary={CAFE_LUNA.summary} chips={CAFE_LUNA.chips}
       cta={<Link to="/?topic=a%20website%20redesign#lets-talk" className="btn btn--primary" onClick={() => sessionStorage.setItem("topic", "a website redesign")}>want one like this? <span className="arr" aria-hidden>→</span></Link>}
       tabs={CAFE_LUNA.tabs} startTab={0}
@@ -140,7 +227,7 @@ export function BudgetBuddy() {
   useReveal();
   return (
     <CaseStudy
-      back={{ to: "/#projects", label: "all projects" }}
+      back={{ to: "/#work", label: "all work" }}
       title={BUDGET_BUDDY.title} meta="app · 2026" summary={BUDGET_BUDDY.summary} chips={BUDGET_BUDDY.tags}
       cta={<a className="btn btn--primary" href={CONTACT.github} target="_blank" rel="noreferrer">view the code <span className="arr" aria-hidden>↗</span></a>}
       tabs={BUDGET_BUDDY.tabs}

@@ -8,7 +8,7 @@ export function Nav() {
   const { path } = useRoute();
   const home = path === "/";
   const active = useActiveSection([...NAV.map((n) => n.id), "lets-talk"], home);
-  const routeActive = path.startsWith("/work") ? "designs" : path.startsWith("/projects") ? "projects" : "";
+  const routeActive = path.startsWith("/work/") || path.startsWith("/projects/") ? "work" : "";
   const current = home ? active : routeActive;
 
   const links = useRef<Record<string, HTMLAnchorElement | null>>({});

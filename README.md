@@ -1,8 +1,8 @@
 # bethanyfinesse.com
 
 Bethany Finesse's portfolio + résumé site. One long scroll:
-**landing → about → what i do → designs → projects → let's talk**, plus two case-study pages
-(`/work/cafe-luna`, `/projects/budget-buddy`).
+**landing → about → what i do → featured work → let's talk**. Featured Work links to
+the BridgeMind, AiMEND, and Doable case studies.
 
 React + TypeScript + Vite. Fonts are self-hosted (Bagel Fat One + Space Mono), so there's nothing external to load.
 

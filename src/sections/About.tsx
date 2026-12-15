@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { ABOUT_SLIDES, AWARDS, BIO, CONTACT, EXPERIENCE, LEADERSHIP, NOW, SCHOOL } from "../content";
-import { Device, Img, Sticker, Squiggle, useInk } from "../components/ui";
+import { ABOUT_SLIDES, AWARDS, BIO, CONTACT, EXPERIENCE, LEADERSHIP, NOW, SCHOOL, type GalleryPhoto } from "../content";
+import { Img, Sticker, Squiggle, useInk } from "../components/ui";
 import { Link } from "../router";
 
 function Hi() {
@@ -42,26 +42,28 @@ function Experience({ open, setOpen }: { open: number; setOpen: (i: number) => v
   );
 }
 
-/** ID badge: one real photo. The velvet lanyard sweeps in from the left edge of the page, through the ring and clasp, into the slot */
 function Badge({ job }: { job: number }) {
   const j = EXPERIENCE[job];
   const words = j.title.split(" ");
   return (
     <div className="badge">
-      <Img src="/images/badge.png" alt="" className="badge__img" fallback="frame" />
-      <div className="badge__card" key={job}>
-        {words.length > 2 && <p className="badge__l1">{words[0]}</p>}
-        <p className="badge__l2">{words.length > 2 ? words.slice(1, -1).join(" ") : words[0]}</p>
-        <p className="badge__l3">{words.length > 1 ? words[words.length - 1] : ""}<i className="dot" /></p>
-        <Img src="/images/about.webp" alt="" className="badge__photo" fallback="frame" />
-        <p className="badge__name"><span>bethany finesse</span></p>
-        <p className="badge__post">{j.org} · {j.dates}</p>
+      <Img src="/images/experience-lanyard.webp" alt="" className="badge__lanyard" />
+      <div className="badge__card">
+        <div className="badge__details" key={job}>
+          <div className="badge__role">
+            {words.length > 2 && <p className="badge__l1">{words[0]}</p>}
+            <p className="badge__l2">{words.length > 2 ? words.slice(1, -1).join(" ") : words[0]}</p>
+            {words.length > 1 && <p className="badge__l3">{words[words.length - 1]}</p>}
+          </div>
+          <Img src="/images/experience-headshot.webp" alt="" className="badge__photo" fallback="frame" />
+          <p className="badge__name"><span>bethany finesse</span></p>
+          <p className="badge__post">{j.org}<br />{j.dates}</p>
+        </div>
       </div>
     </div>
   );
 }
 
-/* leadership + awards: text lives on the right; the matching pictures sit on the left (see OrgGallery / AwardShowcase) */
 function Leadership({ org, setOrg }: { org: number; setOrg: (i: number) => void }) {
   const o = LEADERSHIP[org];
   return (
@@ -96,8 +98,8 @@ function Awards({ open, setOpen }: { open: number; setOpen: (i: number) => void 
             <span className="chip chip--pink">{a.badge}</span>
             <h4 className="panel__title">{a.name}</h4>
             <p className="org">{a.event}</p>
-            <p className="body">{a.text}</p>
-            <div className="row">{a.stack.map((s) => <span key={s} className="chip">{s}</span>)}</div>
+            {a.text && <p className="body">{a.text}</p>}
+            {a.stack && <div className="row">{a.stack.map((s) => <span key={s} className="chip">{s}</span>)}</div>}
           </div>
         ) : (
           <button key={a.name} className="row-item" onClick={() => setOpen(i)}>
@@ -110,34 +112,30 @@ function Awards({ open, setOpen }: { open: number; setOpen: (i: number) => void 
   );
 }
 
-/** left column, leadership: the org's photos, swapping with the org you pick on the right */
-function OrgGallery({ org }: { org: number }) {
-  const [photo, setPhoto] = useState(0);
-  const o = LEADERSHIP[org];
-  useEffect(() => setPhoto(0), [org]);
+function PhotoGallery({ label, directory, slides, frameRatio }: {
+  label: string; directory: "leadership" | "projects"; slides: GalleryPhoto[][]; frameRatio?: string;
+}) {
+  const [slide, setSlide] = useState(0);
+  const photos = slides[slide];
+  const count = slides.length;
+  const move = (step: number) => setSlide((current) => (current + step + count) % count);
   return (
-    <figure className="org-gallery surface pop" key={o.key}>
-      <div className="org-gallery__frame">
-        <Img key={`${o.key}${photo}`} src={`/images/leadership/${o.key}-${photo + 1}.jpg`} alt={`${o.org} photo ${photo + 1}`} className="fade-in" fallback="frame" />
+    <figure className="photo-gallery surface pop">
+      <div className={`photo-gallery__frame${photos.length > 1 ? " photo-gallery__frame--stacked" : ""}`} style={{ aspectRatio: frameRatio }}>
+        {photos.map(({ file, alt, objectPosition }) => (
+          <Img key={file} src={`/images/${directory}/${file}`} alt={alt} className="fade-in" fallback="frame" style={{ objectPosition }} />
+        ))}
       </div>
-      <figcaption className="org-gallery__bar">
-        <span className="meta">{o.org} · {photo + 1} / 4</span>
-        <span className="org-gallery__nav">
-          <button className="arrow arrow--sm" onClick={() => setPhoto((photo + 3) % 4)} aria-label="previous photo">←</button>
-          <button className="arrow arrow--sm" onClick={() => setPhoto((photo + 1) % 4)} aria-label="next photo">→</button>
-        </span>
+      <figcaption className="photo-gallery__bar">
+        <span className="meta" aria-live="polite">{label}{count > 1 && ` · ${slide + 1} / ${count}`}</span>
+        {count > 1 && (
+          <span className="photo-gallery__nav">
+            <button className="arrow arrow--sm" onClick={() => move(-1)} aria-label="previous photo">←</button>
+            <button className="arrow arrow--sm" onClick={() => move(1)} aria-label="next photo">→</button>
+          </span>
+        )}
       </figcaption>
     </figure>
-  );
-}
-
-/** left column, awards: the winning build on its device */
-function AwardShowcase({ open }: { open: number }) {
-  const a = AWARDS[open];
-  return (
-    <div className={`award-show award-show--${a.device} pop`} key={a.slug}>
-      <Device kind={a.device} src={`/images/projects/${a.slug}.png`} label={a.name} />
-    </div>
   );
 }
 
@@ -149,6 +147,8 @@ export function About() {
   const ref = useRef<HTMLElement>(null);
   const tabs = useRef<HTMLDivElement>(null);
   const key = ABOUT_SLIDES[slide].key;
+  const activeOrg = LEADERSHIP[org];
+  const activeAward = AWARDS[award];
   const go = (n: number) => setSlide(Math.max(0, Math.min(ABOUT_SLIDES.length - 1, n)));
 
   useEffect(() => {
@@ -168,32 +168,31 @@ export function About() {
     <section id="about" className="about" ref={ref} aria-label="about">
       <Squiggle word={ABOUT_SLIDES[slide].word} key={key} />
       <div className="about__grid">
+        <div className="switcher about__tabs" role="tablist" aria-label="about" ref={tabs} data-reveal>
+          <span className="ink" aria-hidden />
+          {ABOUT_SLIDES.map((s, i) => (
+            <button key={s.key} role="tab" aria-selected={i === slide} className={`switcher__tab ${i === slide ? "is-on" : ""}`} onClick={() => go(i)}>
+              0{i + 1} {s.key}
+            </button>
+          ))}
+          <span className="switcher__spacer" />
+          <span className="switcher__count">0{slide + 1}/04</span>
+          <button className="switcher__arrow" aria-label="previous" disabled={slide === 0} onClick={() => go(slide - 1)}>←</button>
+          <button className="switcher__arrow" aria-label="next" disabled={slide === 3} onClick={() => go(slide + 1)}> <span className="arr" aria-hidden>→</span></button>
+        </div>
         <div className="about__left" data-reveal>
           {key === "experience" && <Badge job={job} />}
           {key === "hi" && (
             <div className="about__photo-sel">
-              <Img src="/images/about.webp" alt="Bethany" className="about__photo" fallback="frame" />
+              <Img src="/images/about-photo.webp" alt="Bethany wearing a blue top in a hallway" className="about__photo" fallback="frame" />
             </div>
           )}
-          {key === "leadership" && <OrgGallery org={org} />}
-          {key === "awards" && <AwardShowcase open={award} />}
-          {key === "awards" && <Sticker name="trophy" className="about__trophy" />}
+          {key === "leadership" && <PhotoGallery key={activeOrg.key} label={activeOrg.org} directory="leadership" slides={activeOrg.slides} />}
+          {key === "awards" && <PhotoGallery key={activeAward.name} label={activeAward.name} directory="projects" slides={activeAward.slides} frameRatio={activeAward.frameRatio} />}
           {key === "hi" && <Sticker name="pressed-flowers" className="about__flower" />}
         </div>
 
         <div className="about__right" data-reveal>
-          <div className="switcher" role="tablist" aria-label="about" ref={tabs}>
-            <span className="ink" aria-hidden />
-            {ABOUT_SLIDES.map((s, i) => (
-              <button key={s.key} role="tab" aria-selected={i === slide} className={`switcher__tab ${i === slide ? "is-on" : ""}`} onClick={() => go(i)}>
-                0{i + 1} {s.key}
-              </button>
-            ))}
-            <span className="switcher__spacer" />
-            <span className="switcher__count">0{slide + 1}/04</span>
-            <button className="switcher__arrow" aria-label="previous" disabled={slide === 0} onClick={() => go(slide - 1)}>←</button>
-            <button className="switcher__arrow" aria-label="next" disabled={slide === 3} onClick={() => go(slide + 1)}> <span className="arr" aria-hidden>→</span></button>
-          </div>
           <div className="slide" key={key} role="tabpanel">
             {key === "hi" && <Hi />}
             {key === "experience" && <Experience open={job} setOpen={setJob} />}

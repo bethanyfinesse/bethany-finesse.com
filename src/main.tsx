@@ -10,12 +10,20 @@ import { Router, useRoute } from "./router";
 import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
 import { GlassDefs } from "./components/GlassDefs";
-import { BudgetBuddy, CafeLuna, Home, NotFound } from "./pages/Pages";
+import { BridgeMindCase } from "./pages/BridgeMindCase";
+import { WORK } from "./content";
+import { BudgetBuddy, CafeLuna, FeaturedCaseStudy, Home, NotFound } from "./pages/Pages";
 
 function Routes() {
   const { path } = useRoute();
   const p = path.replace(/\/+$/, "") || "/";
-  const page = p === "/" ? <Home /> : p === "/work/cafe-luna" ? <CafeLuna /> : p === "/projects/budget-buddy" ? <BudgetBuddy /> : <NotFound />;
+  const project = WORK.find(({ slug }) => p === `/work/${slug}`);
+  const page = project?.slug === "bridgemind" ? <BridgeMindCase project={project} />
+    : project ? <FeaturedCaseStudy project={project} />
+    : p === "/" ? <Home />
+    : p === "/work/cafe-luna" ? <CafeLuna />
+    : p === "/projects/budget-buddy" ? <BudgetBuddy />
+    : <NotFound />;
   return (
     <div className="page">
       <GlassDefs />

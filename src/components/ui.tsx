@@ -2,8 +2,9 @@ import { useLayoutEffect, type RefObject, useState, type CSSProperties, type Rea
 import type { DeviceKind } from "../content";
 
 /* ── Img: picture with a graceful fallback until you add the file ── */
-export function Img({ src, alt = "", className = "", fallback = "hide", style }: {
-  src: string; alt?: string; className?: string; style?: CSSProperties;
+export function Img({ src, srcSet, sizes, alt = "", className = "", fallback = "hide", style, loading = "lazy" }: {
+  src: string; srcSet?: string; sizes?: string; alt?: string; className?: string; style?: CSSProperties;
+  loading?: "lazy" | "eager";
   /** "hide" = render nothing (stickers), "frame" = soft placeholder (photos) */
   fallback?: "hide" | "frame";
 }) {
@@ -16,7 +17,7 @@ export function Img({ src, alt = "", className = "", fallback = "hide", style }:
       </div>
     );
   }
-  return <img src={src} alt={alt} className={className} style={style} loading="lazy" decoding="async" onError={() => setBroken(true)} />;
+  return <img src={src} srcSet={srcSet} sizes={sizes} alt={alt} className={className} style={style} loading={loading} decoding="async" onError={() => setBroken(true)} />;
 }
 
 /* ── Sticker: floating cut-out ── */
@@ -38,13 +39,16 @@ export function Selector({ children, tag, tagPos = "top", className = "", as: Ta
 }
 
 /* ── Device: chrome frames with a black screen ── */
-export function Device({ kind, src, label, className = "" }: { kind: DeviceKind; src?: string; label?: string; className?: string }) {
+export function Device({ kind, src, label, className = "", children }: {
+  kind: DeviceKind; src?: string; label?: string; className?: string; children?: ReactNode;
+}) {
   const file = kind === "phone" ? "iphone" : kind;
   return (
     <figure className={`device device--${kind} ${className}`}>
       <img className="device__chrome" src={`/images/devices/${file}.webp`} alt="" draggable={false} />
       <div className="device__screen">
         {src && <Img src={src} alt={label ?? ""} />}
+        {children}
         {kind === "phone" && <span className="device__island" />}
         {kind === "laptop" && <span className="device__notch" />}
       </div>

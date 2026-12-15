@@ -5,7 +5,8 @@ const RouteCtx = createContext<{ path: string; go: (to: string) => void }>({ pat
 
 function scrollToHash(hash: string) {
   if (!hash) { window.scrollTo({ top: 0 }); return; }
-  requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" }));
+  const id = hash === "#designs" || hash === "#projects" ? "work" : hash.slice(1);
+  requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }));
 }
 
 export function Router({ children }: { children: React.ReactNode }) {

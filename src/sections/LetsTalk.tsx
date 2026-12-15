@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { CONTACT } from "../content";
 import { Img } from "../components/ui";
 
@@ -25,7 +25,6 @@ async function submit(data: FormData) {
 export function LetsTalk() {
   const [status, setStatus] = useState<Status>("idle");
   const [topic, setTopic] = useState("");
-  const msg = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     const pick = () => { const t = sessionStorage.getItem("topic"); if (t) { setTopic(t); sessionStorage.removeItem("topic"); } };
@@ -44,7 +43,7 @@ export function LetsTalk() {
 
   return (
     <section id="lets-talk" className="talk" aria-label="let's talk">
-      <div className="talk__phone" aria-hidden><Img src="/images/phone.webp" className="sway" /></div>
+      <div className="talk__phone" aria-hidden><Img src="/images/contact-handset.webp" className="sway" /></div>
       <div className="talk__body">
         <h2 className="glass glass--maroon title talk__title" data-reveal>let's talk.</h2>
         <p className="kicker" data-reveal>a redesign, a project, or just hi ✦</p>
@@ -56,16 +55,18 @@ export function LetsTalk() {
               <button type="button" className="link" onClick={() => setTopic("")}>change</button></p>
           )}
           <input type="hidden" name="topic" value={topic} />
-          <div className="talk__row">
-            <label className="sr-only" htmlFor="email">your email</label>
-            <input id="email" name="email" type="email" required placeholder="your email" className="field field--pill" autoComplete="email" />
-            <span className="talk__send">
-              <button className="btn btn--primary" disabled={status === "sending"}>{status === "sending" ? "sending…" : "send it →"}</button>
-            </span>
+          <div className="talk__fields">
+            <div className="talk__email">
+              <label htmlFor="email">your email</label>
+              <input id="email" name="email" type="email" required className="field field--pill" autoComplete="email" />
+            </div>
+            <div className="talk__message">
+              <label htmlFor="message">message</label>
+              <textarea id="message" name="message" required rows={3} className="field"
+                placeholder={topic ? `tell me about ${topic}…` : "a redesign, a request, or just hi…"} />
+            </div>
+            <button className="btn btn--primary talk__send" disabled={status === "sending"}>{status === "sending" ? "sending…" : "send it →"}</button>
           </div>
-          <label className="sr-only" htmlFor="message">message</label>
-          <textarea id="message" name="message" ref={msg} required rows={3} className="field"
-            placeholder={topic ? `tell me about ${topic}…` : "what do you need? a redesign, a request, or just hi…"} />
           <p className={`small talk__status talk__status--${status}`} role="status">
             {status === "sent" ? "✓ sent — i'll get back to you soon!"
               : status === "error" ? `that didn't send — email me at ${CONTACT.email} instead.`

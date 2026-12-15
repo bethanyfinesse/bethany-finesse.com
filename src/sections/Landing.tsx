@@ -17,7 +17,7 @@ export function Landing() {
             <p className="landing__role">{HERO.role}</p>
             <p className="landing__pitch">{HERO.pitch}</p>
             <div className="landing__ctas">
-              <Link to="/#designs" className="btn btn--primary">see my work <span className="arr" aria-hidden>↓</span></Link>
+              <Link to="/#work" className="btn btn--primary">see my work <span className="arr" aria-hidden>↓</span></Link>
               <a href={CONTACT.resume} download className="btn btn--outline">résumé <span className="arr" aria-hidden>↓</span></a>
             </div>
           </div>
