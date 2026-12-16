@@ -184,3 +184,70 @@
 @keyframes bridge-opening-in { from { opacity: 0; translate: 0 22px; } }
 @keyframes bridge-opening-away { to { opacity: .3; transform: translateY(-24px); } }
 @keyframes bridge-app-in { from { opacity: .75; translate: 0 18px; } }
+
+/* BridgeMind editorial refinement: scoped to this case study only. */
+.bridge-case__name { display: inline-block; white-space: nowrap; }
+.bridge-case__flying-name {
+  position: fixed; z-index: 9; pointer-events: none; visibility: hidden;
+  color: var(--peony); font-family: var(--display); font-weight: 400;
+  line-height: .97; white-space: nowrap;
+}
+/* Keep text readable during the title handoff, rather than dimming the whole hero. */
+.bridge-case .bridge-case__opening { animation: none; }
+.bridge-case__rail-title { white-space: nowrap; }
+.bridge-case__chapter-no { color: var(--peony); font: 400 11px/1 var(--mono); }
+.bridge-case__rail a.is-parent-active { color: var(--blush); }
+.bridge-case__rail .bridge-case__subnav { margin: 3px 0 12px 25px; gap: 2px; }
+.bridge-case__subnav a { font-size: 13px; min-height: 32px; }
+.bridge-case__rail a { min-height: 34px; }
+.bridge-case__article > section { scroll-margin-top: 14px; }
+.bridge-case__decision { scroll-margin-top: 14px; }
+.bridge-case__try { margin-top: clamp(24px, 4vw, 48px); }
+.bridge-case__try > .featured-case__eyebrow { margin-bottom: 8px; }
+.bridge-case__try .project-demo { margin: 12px 0 0; width: 100%; max-width: none; }
+.bridge-case__try .project-demo--bridge h3 { color: #141414; font: 700 clamp(24px, 3vw, 36px)/1.12 "Instrument Sans", sans-serif; }
+.bridge-case__example h4 { margin: 0; font: 700 clamp(24px, 3vw, 36px)/1.12 "Instrument Sans", sans-serif; letter-spacing: -.025em; }
+.bridge-case__example[data-tone="blue"] { background: linear-gradient(175deg, #8fbcf2, #e6dfd5 62%); --demo-accent: #8fbcf2; }
+.bridge-case__example[data-tone="lilac"] { background: linear-gradient(175deg, #c3a9ef, #e6dfd5 62%); --demo-accent: #c3a9ef; }
+.bridge-case__fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.bridge-case__fields label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
+.bridge-case__fields select { width: 100%; min-height: 44px; border: 1px solid #14141460; border-radius: 9px; color: #141414; background: #fff9; font: inherit; padding: 8px; }
+.bridge-case__example-result { padding: 16px; border: 1px solid #14141436; background: #fff6; border-radius: 12px; }
+.bridge-case__example-result p { margin: 8px 0 0; }
+.bridge-case__swatches li { overflow-wrap: anywhere; }
+@media (min-width: 761px) {
+  .bridge-case__rail { max-height: calc(100svh - 130px); overflow-y: auto; scrollbar-width: thin; padding: 3px 4px 8px; }
+}
+@media (max-width: 760px) {
+  .bridge-case__rail { position: sticky; top: 76px; z-index: 8; padding: 12px 0; background: var(--moss-deep); border-bottom: 1px solid var(--hair); box-shadow: 0 12px 20px -16px #000a; }
+  .bridge-case__rail-title { font-size: 22px; margin: 0 0 6px; padding-inline: 10px; }
+  .bridge-case__rail > nav > ul { display: flex; flex-wrap: nowrap; gap: 12px; overflow-x: auto; padding: 4px 10px; scrollbar-width: thin; }
+  .bridge-case__rail > nav > ul > li { flex: 0 0 auto; }
+  .bridge-case__rail a { white-space: nowrap; }
+  .bridge-case__rail .bridge-case__subnav { display: none; }
+  .bridge-case__article > section, .bridge-case__decision { scroll-margin-top: 108px; }
+}
+@media (max-width: 400px) { .bridge-case__fields { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .bridge-case__flying-name { display: none; } .bridge-case__name, .bridge-case__rail-title { opacity: 1 !important; } }
+
+/* A pinned introduction and a separate reading layout, with one title handoff. */
+.bridge-case__opening-panel { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; box-sizing: border-box; padding-block: clamp(90px, 12svh, 150px) clamp(48px, 7svh, 90px); }
+.bridge-case__opening { display: block; padding: 0; }
+.bridge-case__story { border-top: 0; }
+.bridge-case__decision { border-top: 0; padding-top: 0; margin-top: clamp(64px, 9vw, 120px); }
+.bridge-case__screens { background: transparent; border: 0; box-shadow: none; padding: 0; border-radius: 0; }
+.bridge-case__screens figcaption { color: var(--oat); }
+.bridge-case__rail .bridge-case__chapter-no { display: none; }
+.bridge-case__rail .bridge-case__subnav { margin-left: 15px; }
+.bridge-case__rail a::before { width: 4px; height: 4px; flex-basis: 4px; }
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .bridge-case__opening { height: 185svh; position: relative; }
+  .bridge-case__opening-panel { position: sticky; top: 0; z-index: 2; }
+  .bridge-case__opening-panel { opacity: var(--intro-alpha, 1); }
+  .bridge-case__intro { animation: none; }
+  .bridge-case__story { position: relative; margin-top: -100svh; opacity: var(--story-alpha, 1); }
+  .bridge-case[data-handoff="intro"] .bridge-case__story { pointer-events: none; }
+  .bridge-case[data-handoff="moving"] .bridge-case__opening-panel { pointer-events: none; }
+  .bridge-case__story:focus-within { opacity: 1; pointer-events: auto; }
+  .bridge-case__flying-name { z-index: 20; }
+}

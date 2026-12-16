@@ -1,0 +1,129 @@
+/* BridgeMind product-led case study. Scoped to this route only. */
+.bridge-app-case{--paper:#e6dfd5;--ink:#141414;--soft:#4a463f;--line:#14141435;--blue:#8fbcf2;--green:#9fd6a6;--yellow:#f3d77a;--lilac:#c3a9ef;--bm-mono:"Space Mono",ui-monospace,monospace;--bm-display:"Space Grotesk",sans-serif;color:var(--ink);background:var(--paper);font:400 15px/1.75 var(--bm-mono);width:100%;max-width:none;padding:110px max(24px,calc((100vw - 1200px)/2)) 72px;isolation:isolate;position:relative;overflow:clip;}
+.bridge-app-case::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.21' d='M0 0h180v180H0z'/%3E%3C/svg%3E");opacity:.22;}
+.bridge-app-case *, .bridge-app-case *::before,.bridge-app-case *::after{box-sizing:border-box;}
+.bridge-app-case h1,.bridge-app-case h2,.bridge-app-case h3,.bridge-app-case p,.bridge-app-case figure{margin:0;}
+.bridge-app-case h2{font:400 clamp(28px,4vw,49px)/1.18 var(--bm-mono);letter-spacing:-.045em;color:var(--ink);text-wrap:balance;}
+.bridge-app-case h3{font:400 clamp(26px,3.25vw,42px)/1.2 var(--bm-mono);letter-spacing:-.045em;color:var(--ink);}
+.bridge-app-case .body{font:400 15px/1.8 var(--bm-mono);color:var(--soft);max-width:58ch;margin:14px 0 0;}
+.bridge-app-case a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;}
+.bridge-app-case button{font:inherit;color:inherit;cursor:pointer;}
+.bridge-app-case :focus-visible{outline:3px solid #141414;outline-offset:5px;}
+.bridge-app-case .bridge-editorial__label{font:400 12px/1.5 var(--bm-mono);letter-spacing:.04em;color:var(--soft);margin-bottom:18px;}
+.bridge-editorial__intro{text-align:center;max-width:850px;margin:auto;}
+.bridge-editorial__intro>.link{display:inline-block;font-size:12px;margin-bottom:28px;}
+.bridge-app-title{display:flex;align-items:center;justify-content:center;gap:.18em;font:700 clamp(50px,10vw,116px)/.92 var(--bm-display);letter-spacing:-.065em;}
+.bridge-app-title svg{width:.72em;flex:none;}.bridge-app-title span span{display:inline;}
+.bridge-app-case .bridge-editorial__headline{font:400 clamp(22px,3.1vw,38px)/1.25 var(--bm-mono);letter-spacing:-.045em;margin-top:24px;}
+.bridge-editorial__intro .body{margin:14px auto 0;max-width:58ch;}.bridge-hero-credit{font-size:12px;color:var(--soft);margin-top:18px!important;}
+.bridge-three-cover{margin:35px auto 0!important;max-width:1000px;position:relative;}
+.bridge-floating-stage{position:relative;display:flex;justify-content:center;align-items:center;padding:40px 15px 48px;min-height:0;background:radial-gradient(ellipse at 50% 50%,#8fbcf27a,transparent 70%);transform:scale(var(--bridge-cover-scale,1));}
+.bridge-floating-screen{flex:0 0 29%;max-width:260px;position:relative;transform-origin:50% 60%;filter:drop-shadow(0 17px 14px #14141427);}
+.bridge-floating-screen img{width:100%;height:auto;display:block;}
+.bridge-floating-screen--left{order:0;transform:translate(15%,4%) rotate(-10deg);z-index:1;}.bridge-floating-screen--primary{order:1;transform:translateY(-4%) scale(1.07);z-index:3;}.bridge-floating-screen--right{order:2;transform:translate(-15%,4%) rotate(10deg);z-index:1;}
+.bridge-app-case .bridge-editorial__section{margin:clamp(70px,10vw,132px) 0 0;padding-top:32px;border-top:1px solid var(--line);}
+.bridge-story-chapter,.bridge-response-chapter{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,6vw,82px);align-items:center;}
+.bridge-story-accent{display:block;}.bridge-event-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;}.bridge-event-pair a{display:block;aspect-ratio:4/5;border-radius:18px;overflow:hidden;}.bridge-event-pair img{width:100%;height:100%;object-fit:cover;display:block;}.bridge-event-pair a:nth-child(2) img{object-position:50% 48%;transform:scale(1.08);}
+.bridge-app-case .bridge-prompt-chapter{max-width:none;border:0;border-radius:30px;background:radial-gradient(ellipse at 85% 15%,#f3d77a9c,transparent 66%),#eee7dd;padding:clamp(25px,6vw,75px);margin-top:65px;}.bridge-prompt-chapter h2{max-width:28ch;}
+.bridge-response-visual{background:radial-gradient(ellipse at 55% 55%,#8fbcf2b0,transparent 75%);border-radius:30px;padding:24px;display:grid;place-items:center;}.bridge-response-visual img{display:block;width:min(100%,245px);height:auto;border-radius:22px;box-shadow:0 18px 40px #14141422;}
+.bridge-research-note{font-size:12px;color:var(--soft);margin-top:15px!important;max-width:64ch;}.bridge-feature-index{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 12px;}.bridge-feature-index button{background:transparent;border:1px solid var(--ink);border-radius:999px;padding:8px 15px;font-size:12px;}.bridge-feature-index button[aria-pressed=true]{background:var(--ink);color:var(--paper);}
+.bridge-fidelity-tour{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(25px,5vw,68px);align-items:start;}.bridge-editorial__features{display:block;}.bridge-editorial__feature{display:flex;align-items:center;min-height:72vh;scroll-margin-top:110px;}.bridge-editorial__feature figcaption{width:100%;transition:opacity .65s ease;}.bridge-editorial__feature:not(.is-focused):not(:focus-within):not(:hover) figcaption{opacity:.28;}.bridge-editorial__feature .bridge-editorial__screen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}.bridge-evidence{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:16px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line);}.bridge-evidence strong{font:700 24px/1.2 var(--bm-display);letter-spacing:-.03em;}.bridge-evidence p,.bridge-evidence a,.bridge-evidence-extra{font-size:12px;line-height:1.65;}.bridge-evidence-extra{display:inline-block;margin-top:8px;}
+.bridge-fidelity-stage{position:sticky;top:100px;align-self:start;margin-top:20px;}.bridge-fidelity-stage__frame{position:relative;height:min(68vh,670px);min-height:360px;border-radius:34px;overflow:hidden;}.bridge-fidelity-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.6vw,22px);padding:clamp(12px,3vw,35px);opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .65s ease;background:radial-gradient(ellipse at 55% 45%,#8fbcf2,#d8e3ef);}.bridge-fidelity-slide--1{background:radial-gradient(ellipse at 55% 45%,#9fd6a6,#d6e3d4);}.bridge-fidelity-slide--2{background:radial-gradient(ellipse at 55% 45%,#f3d77a,#f2e5c4);}.bridge-fidelity-slide--3{background:radial-gradient(ellipse at 55% 45%,#c3a9ef,#e0d5ed);}.bridge-fidelity-slide.is-current{opacity:1;transform:none;}.bridge-fidelity-slide img{width:min(44%,245px);height:auto;max-height:94%;object-fit:contain;border-radius:19px;box-shadow:0 10px 24px #14141422;}.bridge-fidelity-slide img:nth-child(2){transform:translateY(3%);}.bridge-fidelity-stage__caption{font-size:12px;margin-top:12px!important;}
+.bridge-identity-intro{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:end;}.bridge-identity-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;}.bridge-type-card,.bridge-palette-card{border-radius:24px;overflow:hidden;min-height:300px;}.bridge-type-card{background:#f1ebe3;padding:24px;display:flex;flex-direction:column;}.bridge-board-tag{font-size:11px;}.bridge-type-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;flex:1;text-align:center;}.bridge-type-pair b,.bridge-type-pair small{display:block;font-size:12px;}.bridge-type-pair small{color:var(--soft);font-size:10px;}.bridge-aa{display:block;font-size:clamp(45px,7vw,90px);line-height:1.2;}.bridge-grotesk-aa{font-family:var(--bm-display);font-weight:700;}.bridge-mono-aa{font-family:var(--bm-mono);}.bridge-palette-card{display:flex;}.bridge-color-strip{border:0;min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:12px 5px;transition:flex .35s ease;font-size:11px!important;}.bridge-color-strip:hover,.bridge-color-strip:focus-visible{flex:1.8;}.bridge-color-strip small,.bridge-color-strip em{font-size:9px;font-style:normal;}.bridge-color-strip em{opacity:0;}.bridge-color-strip:hover em,.bridge-color-strip:focus-visible em{opacity:1;}.bridge-copy-status{font-size:12px;grid-column:1/-1;min-height:1.4em;}.bridge-editorial__outcome .link{display:inline-block;margin-top:20px;}.bridge-app-case .featured-case__next{border-color:var(--line);font-size:13px;}
+.bridge-motion-ready.bridge-arrived{animation:bm-rise .65s ease both;}@keyframes bm-rise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}.bridge-word{display:inline-block;white-space:pre;}.bridge-arrived .bridge-word{animation:bm-word .42s both;}@keyframes bm-word{from{opacity:0;transform:translateY(7px);}to{opacity:1;transform:none;}}
+@media(max-width:850px),(max-height:620px){.bridge-fidelity-tour{display:block;}.bridge-fidelity-stage{display:none;}.bridge-editorial__feature{display:flex;flex-direction:column;align-items:stretch;min-height:0;margin:36px 0 58px;gap:22px;}.bridge-editorial__feature:not(.is-focused) figcaption{opacity:1!important;}.bridge-editorial__feature .bridge-editorial__screen{position:static;width:auto;height:auto;clip-path:none;display:flex;gap:12px;justify-content:center;background:#c5d8ed;border-radius:24px;padding:18px;}.bridge-editorial__feature:nth-child(2) .bridge-editorial__screen{background:#c1dcc0;}.bridge-editorial__feature:nth-child(3) .bridge-editorial__screen{background:#ead79d;}.bridge-editorial__feature:nth-child(4) .bridge-editorial__screen{background:#d5c2eb;}.bridge-editorial__screen img{width:min(44%,240px);height:auto;object-fit:contain;border-radius:15px;}}
+@media(max-width:680px){.bridge-app-case{padding:95px 20px 45px;}.bridge-story-chapter,.bridge-response-chapter,.bridge-identity-intro,.bridge-identity-pair{grid-template-columns:1fr;gap:24px;}.bridge-event-pair a{aspect-ratio:4/3;}.bridge-floating-stage{padding:25px 0 30px;}.bridge-floating-screen{flex-basis:32%;}.bridge-app-title{font-size:clamp(43px,12vw,76px);}.bridge-color-strip{padding:8px 3px;}.bridge-palette-card{min-height:200px;}.bridge-type-card{min-height:220px;}}
+@media(prefers-reduced-motion:reduce){.bridge-app-case *{animation:none!important;transition:none!important;}.bridge-floating-stage{transform:none;}.bridge-editorial__feature figcaption{opacity:1!important;}.bridge-fidelity-tour{display:block;}.bridge-fidelity-stage{display:none;}.bridge-editorial__feature{display:grid;grid-template-columns:1fr 1fr;gap:24px;min-height:0;margin:36px 0;}.bridge-editorial__feature .bridge-editorial__screen{position:static;width:auto;height:auto;clip-path:none;display:flex;gap:12px;}.bridge-editorial__screen img{width:45%;height:auto;object-fit:contain;border-radius:15px;}}
+
+/* BridgeMind finishing touches: start */
+.bridge-app-case .bridge-prompt-chapter{background:radial-gradient(ellipse at 82% 18%,#8fbcf2a8,transparent 72%),#e6dfd5;}
+.bridge-app-case .bridge-response-visual{padding:clamp(24px,4vw,48px);}
+.bridge-app-case .bridge-response-visual img{box-shadow:0 28px 44px -12px rgba(20,20,20,.35),0 9px 18px -6px rgba(20,20,20,.19);}
+.bridge-app-case .bridge-fidelity-stage,.bridge-app-case .bridge-fidelity-stage__frame,.bridge-app-case .bridge-fidelity-slide,.bridge-app-case .bridge-editorial__screen{border:0;outline:0;}
+.bridge-app-case .bridge-fidelity-slide img,.bridge-app-case .bridge-editorial__screen img{border:0;outline:0;box-shadow:0 15px 28px -10px rgba(20,20,20,.24);}
+.bridge-app-case .bridge-fidelity-slide::before,.bridge-app-case .bridge-fidelity-slide::after,.bridge-app-case .bridge-fidelity-stage__frame::before,.bridge-app-case .bridge-fidelity-stage__frame::after,.bridge-app-case .bridge-editorial__screen::before,.bridge-app-case .bridge-editorial__screen::after{content:none;}
+.bridge-app-case .body strong{font-weight:700;color:var(--ink);}
+/* BridgeMind finishing touches: end */
+
+/* BridgeMind final polish: start */
+/* Keep image boxes at the intrinsic screenshot ratio: no contain-letterbox strips. */
+.bridge-app-case .bridge-fidelity-slide img {
+  display:block; flex:0 0 auto; width:min(43%,245px,calc((min(68vh,670px) - 84px) * .462));
+  height:auto; max-height:none; aspect-ratio:780 / 1688; object-fit:cover;
+  padding:0; margin:0; background:none; border:0; border-radius:19px;
+  box-shadow:0 17px 30px -12px #14141440;
+}
+.bridge-app-case .bridge-editorial__screen img {display:block; flex:0 0 auto; width:min(44%,240px); height:auto; max-height:none; aspect-ratio:780 / 1688; object-fit:cover; padding:0; margin:0; background:none; border:0; border-radius:15px;}
+/* Derived dark tones from the four pastel families for readable colored text. */
+.bridge-app-case .bridge-editorial__headline .bridge-hero-blue {color:#285888;}
+.bridge-app-case .bridge-editorial__intro .body {color:#514d47; font-size:14px; max-width:58ch;}
+.bridge-app-case .bridge-hero-green {color:#285e39;font-weight:700;}
+.bridge-app-case .bridge-hero-gold {color:#735119;font-weight:700;}
+.bridge-app-case .bridge-hero-lilac {color:#674488;font-weight:700;}
+.bridge-app-case .bridge-hero-credit {color:#514d47;font-size:12px;}
+.bridge-app-case .bridge-credit-award {display:inline-block;color:#735119;font-weight:700;}
+/* Tan lettering needs a deeper blue background than the earlier pastel. */
+.bridge-app-case .bridge-prompt-chapter {background:radial-gradient(ellipse at 86% 12%,#41658c 0%,transparent 72%),#233e60;color:var(--paper);}
+.bridge-app-case .bridge-prompt-chapter h2,.bridge-app-case .bridge-prompt-chapter .body,.bridge-app-case .bridge-prompt-chapter .bridge-editorial__label {color:#f6efe6;}
+.bridge-app-case .bridge-prompt-chapter .body {opacity:1;}
+/* Compact, clearly identified excerpt; not an official LinkedIn embed. */
+.bridge-app-case .bridge-linkedin-card {max-width:640px;margin-top:30px;padding:clamp(22px,4vw,36px);border-radius:24px;background:radial-gradient(ellipse at 100% 0%,#8fbcf24d,transparent 80%),#f1ebe3;}
+.bridge-app-case .bridge-linkedin-label {font-size:11px;letter-spacing:.05em;color:#285888;}
+.bridge-app-case .bridge-linkedin-quote {font-size:clamp(16px,2vw,22px);line-height:1.5;margin:14px 0;}
+.bridge-app-case .bridge-linkedin-description {font-size:13px;color:var(--soft);margin-bottom:14px;}
+.bridge-app-case .bridge-linkedin-card a {display:inline-block;color:#285888;font-size:13px;}
+/* BridgeMind final polish: end */
+
+/* BridgeMind announcement refinement: start */
+.bridge-app-case .bridge-prompt-chapter {
+  background: radial-gradient(ellipse at 88% 12%, #9bbfe9 0%, transparent 65%), radial-gradient(ellipse at 8% 98%, #c7d9ec 0%, transparent 64%), #e6dfd5;
+  color:var(--ink); position:relative; isolation:isolate; overflow:hidden;
+}
+.bridge-app-case .bridge-prompt-chapter::before {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.21' d='M0 0h180v180H0z'/%3E%3C/svg%3E");opacity:.22;
+}
+.bridge-app-case .bridge-prompt-chapter h2,.bridge-app-case .bridge-prompt-chapter .body,.bridge-app-case .bridge-prompt-chapter .bridge-editorial__label {color:#141414;}
+.bridge-app-case .bridge-linkedin-card.bridge-announcement {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,504px);align-items:center;gap:clamp(28px,5vw,72px);max-width:none;width:100%;margin:clamp(40px,7vw,85px) 0 0;padding:clamp(24px,4vw,48px) 0 0;border-radius:0;background:none;border:0;border-top:1px solid #14141433;text-align:left;}
+.bridge-app-case .bridge-announcement blockquote {margin:22px 0 26px;font-size:clamp(20px,2.5vw,32px);line-height:1.5;font-weight:400;max-width:25ch;color:#141414;}
+.bridge-app-case .bridge-announcement__author {display:flex;align-items:center;gap:14px;margin:0 0 22px;}
+.bridge-app-case .bridge-announcement__author img {display:block;width:64px;height:64px;max-width:64px;flex:0 0 64px;object-fit:cover;object-position:center 35%;border-radius:50%;}
+.bridge-app-case .bridge-announcement__author strong,.bridge-app-case .bridge-announcement__author span {display:block;font-size:13px;line-height:1.6;}
+.bridge-app-case .bridge-announcement__author span {color:#514d47;font-size:11px;}
+.bridge-app-case .bridge-announcement__embed {min-width:0;width:100%;max-width:504px;border-radius:18px;overflow:hidden;}
+.bridge-app-case .bridge-announcement__embed iframe {display:block;width:100%;max-width:504px;height:626px;border:0;background:#fff;}
+@media(max-width:850px){.bridge-app-case .bridge-linkedin-card.bridge-announcement{grid-template-columns:minmax(0,1fr);}.bridge-app-case .bridge-announcement__embed{justify-self:start;}}
+/* BridgeMind announcement refinement: end */
+/* BridgeMind quote only: start */
+.bridge-app-case .bridge-linkedin-card.bridge-announcement {display:block;}
+.bridge-app-case .bridge-announcement__quote {max-width:760px;}
+.bridge-app-case .bridge-announcement blockquote {max-width:36ch;}
+.bridge-app-case .bridge-announcement__quote > a {display:inline-block;text-decoration:underline;text-underline-offset:4px;}
+.bridge-app-case .bridge-announcement__quote > a:focus-visible {outline:2px solid currentColor;outline-offset:5px;}
+/* BridgeMind quote only: end */
+/* BridgeMind closing motion: start */
+/* The prompt is its own editorial beat, using the app's green family and paper grain. */
+.bridge-app-case .bridge-prompt-chapter {background:radial-gradient(ellipse at 92% 4%,#9fd6a6 0%,transparent 68%),radial-gradient(ellipse at 8% 100%,#b8d9b8 0%,transparent 62%),var(--paper);color:var(--ink);position:relative;isolation:isolate;overflow:hidden;padding:clamp(30px,6vw,78px);min-height:clamp(290px,39vw,465px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;}
+.bridge-app-case .bridge-prompt-chapter h2 {max-width:25ch;font-size:clamp(30px,4.8vw,60px);line-height:1.16;letter-spacing:-.045em;color:var(--ink);text-wrap:balance;}
+.bridge-app-case .bridge-prompt-chapter .bridge-editorial__label {color:#36533c;margin-bottom:clamp(22px,3vw,40px);}
+.bridge-app-case .bridge-prompt-chapter .body {color:#34473a;max-width:48ch;margin-top:clamp(20px,3vw,36px);opacity:1;}
+/* Brief, once-only entrance motion; no typing cursor, layout changes, or looping effects. */
+.bridge-app-case .bridge-story-event__copy.bridge-arrived .bridge-word,.bridge-app-case .bridge-prompt-chapter.bridge-arrived .bridge-word {animation:bridgeEditorialWord .44s cubic-bezier(.2,.7,.25,1) both;}
+.bridge-app-case .bridge-story-event__copy.bridge-arrived .bridge-story-accent {animation:bridgeEditorialAccent .65s .18s both;}
+.bridge-app-case .bridge-story-event__photos.bridge-arrived .bridge-event-pair a {animation:bridgeEditorialPhoto .72s cubic-bezier(.2,.7,.25,1) both;}
+.bridge-app-case .bridge-story-event__photos.bridge-arrived .bridge-event-pair a:nth-child(2) {animation-delay:.12s;}
+.bridge-app-case .bridge-prompt-chapter.bridge-arrived {animation:bridgeEditorialPanel .65s cubic-bezier(.2,.7,.25,1) both;}
+.bridge-app-case .bridge-prompt-chapter.bridge-arrived .bridge-prompt-context {animation:bridgeEditorialAccent .48s .33s both;}
+@keyframes bridgeEditorialWord {from {opacity:.22;transform:translateY(8px);} to {opacity:1;transform:none;}}
+@keyframes bridgeEditorialAccent {from {opacity:.35;} to {opacity:1;}}
+@keyframes bridgeEditorialPhoto {from {opacity:.35;clip-path:inset(7% 0 7% 0 round 18px);transform:translateY(12px);} to {opacity:1;clip-path:inset(0 round 18px);transform:none;}}
+@keyframes bridgeEditorialPanel {from {opacity:.65;transform:translateY(15px);} to {opacity:1;transform:none;}}
+/* End with the personal reflection, then the project link. */
+.bridge-app-case .bridge-editorial__outcome {display:flex;flex-direction:column;align-items:flex-start;}
+.bridge-app-case .bridge-editorial__outcome .bridge-announcement {order:1;margin-top:8px;padding-top:0;border-top:0;}
+.bridge-app-case .bridge-editorial__outcome .bridge-story-github {order:2;margin-top:30px;}
+.bridge-app-case .bridge-editorial__outcome .bridge-announcement__quote {max-width:760px;}
+.bridge-app-case .bridge-editorial__outcome .bridge-announcement blockquote {max-width:36ch;}
+.bridge-app-case .bridge-editorial__outcome a:focus-visible {outline:2px solid currentColor;outline-offset:5px;}
+@media (prefers-reduced-motion:reduce) {.bridge-app-case .bridge-story-event *, .bridge-app-case .bridge-prompt-chapter, .bridge-app-case .bridge-prompt-chapter * {animation:none!important;transition:none!important;opacity:1!important;clip-path:none!important;}}
+/* BridgeMind closing motion: end */

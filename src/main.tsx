@@ -1,3 +1,5 @@
+import { AiMendCase } from "./pages/AiMendCase";
+import { BridgeMindEditorial } from "./pages/BridgeMindEditorial";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import "@fontsource/bagel-fat-one/latin-400.css";
@@ -10,7 +12,6 @@ import { Router, useRoute } from "./router";
 import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
 import { GlassDefs } from "./components/GlassDefs";
-import { BridgeMindCase } from "./pages/BridgeMindCase";
 import { WORK } from "./content";
 import { BudgetBuddy, CafeLuna, FeaturedCaseStudy, Home, NotFound } from "./pages/Pages";
 
@@ -18,14 +19,15 @@ function Routes() {
   const { path } = useRoute();
   const p = path.replace(/\/+$/, "") || "/";
   const project = WORK.find(({ slug }) => p === `/work/${slug}`);
-  const page = project?.slug === "bridgemind" ? <BridgeMindCase project={project} />
+  const page = project?.slug === "bridgemind" ? <BridgeMindEditorial project={project} />
+    : project?.slug === "aimend" ? <AiMendCase />
     : project ? <FeaturedCaseStudy project={project} />
     : p === "/" ? <Home />
     : p === "/work/cafe-luna" ? <CafeLuna />
     : p === "/projects/budget-buddy" ? <BudgetBuddy />
     : <NotFound />;
   return (
-    <div className="page">
+    <div className={p === "/work/bridgemind" ? "page bridge-paper-page" : "page"}>
       <GlassDefs />
       <a href="#main" className="skip">skip to content</a>
       <Nav />
