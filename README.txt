@@ -1,13 +1,2 @@
-Bethany — functional retro web windows
-Run from your existing project folder:
-  unzip -o ~/Downloads/bethany-real-web-windows.zip -d .
-  bash apply-native-ink-portfolio.sh
-  npm run dev
-
-Only the About section changes relative to the previous Personal Archive release.
-Images fill the actual viewer area using cover, original photographs are linked
-for uncropped viewing, navigation buttons and thumbnails actually change photos,
-and document browser arrows and its selector navigate existing award,
-leadership and experience data. Neutral browser chrome is original rather
-than an exact operating system clone. All remaining homepage sections and
-completed case studies are untouched.
+Integration for the approved typographic-profile-audited.html.
+Copy src/sections/About.tsx and src/sections/typographicProfile.css into the existing React repository, backing up the current About.tsx first. No other files need replacing. Uses existing content.ts, router and public image paths. Run npm run build and npm run dev. Review all four tabs and galleries before committing. The approved HTML's final CSS uses opaque #faf6ef; this is retained exactly rather than adding unapproved translucency. Original resume and what-i-do links, full leadership galleries, award galleries, tools and descriptions are retained. Doable is added if absent from the older award data. The old decorative camera, badge and film frames are replaced by the approved frameless layout. Existing global site styles may need visual adjustment after running the live project. No changes to other sections.
