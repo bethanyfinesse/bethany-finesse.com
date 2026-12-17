@@ -1,0 +1,243 @@
+/* Bethany Finesse — editorial refinement
+   Scope: main portfolio + older secondary pages. Project case studies excluded.
+   Existing typefaces, signature hero lettering, artwork and interaction logic stay intact. */
+.page:has(> .route > :is(.landing,.cs,.nf)) {
+  --portfolio-bg: #42452a;
+  --portfolio-hero: #555936;
+  --portfolio-raised: #4b4e32;
+  --portfolio-ink: #f6efe6;
+  --portfolio-rule: #f6efe633;
+  --portfolio-accent: #f4c9da;
+  background: var(--portfolio-bg);
+  color: var(--portfolio-ink);
+}
+.page:has(> .route > :is(.landing,.cs,.nf))::before {
+  background: var(--portfolio-bg);
+  background-image: none;
+}
+/* The cover alone gets a restrained hint of its original velvet. */
+.page:has(> .route > .landing) .landing {
+  isolation: isolate;
+}
+.page:has(> .route > .landing) .landing::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: linear-gradient(180deg, #555936e0 0%, #555936d9 70%, #42452a 100%),
+              url("/images/velvet-1600.webp") center / cover no-repeat;
+}
+.page:has(> .route > .landing) .landing__name {
+  /* Preserve the original bevel, individual letters and their entrance. */
+  filter: url(#glass-lg);
+}
+.page:has(> .route > .landing) .landing__zebra {
+  width: clamp(108px, 14vw, 225px);
+}
+.page:has(> .route > .landing) .landing__leopard {
+  width: clamp(125px, 17vw, 265px);
+}
+.page:has(> .route > .landing) .landing__role {
+  color: #e1e594;
+  letter-spacing: .12em;
+}
+.page:has(> .route > .landing) .landing__pitch { max-width: 52ch; }
+.page:has(> .route > :is(.landing,.cs,.nf)) .nav.is-scrolled {
+  background: #42452af5;
+  backdrop-filter: blur(12px);
+  box-shadow: none;
+  border-bottom: 1px solid var(--portfolio-rule);
+}
+.page:has(> .route > :is(.landing,.cs,.nf)) .nav__links {
+  border-bottom-color: transparent;
+  padding-bottom: 8px;
+}
+.page:has(> .route > :is(.landing,.cs,.nf)) .nav__link { opacity: .9; }
+.page:has(> .route > :is(.landing,.cs,.nf)) .nav__link.is-on {
+  opacity: 1;
+  color: var(--portfolio-accent);
+}
+.page:has(> .route > :is(.landing,.cs,.nf)) .nav__sheet { background: #42452afa; }
+.page:has(> .route > :is(.landing,.cs,.nf)) :is(.btn--primary,.btn--primary:hover) {
+  color: #3a0a1e;
+  background: #efb8d0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.page:has(> .route > :is(.landing,.cs,.nf)) .btn--primary:hover { background: #f8d4e3; }
+.page:has(> .route > :is(.landing,.cs,.nf)) .btn--outline {
+  border: 1px solid #e9acc8;
+  box-shadow: none;
+}
+.page:has(> .route > :is(.landing,.cs,.nf)) .btn { min-height: 44px; }
+/* Bagel Fat One stays, but the interior headings become solid ink instead
+   of competing with the embossed hero. Preserve split-letter animations. */
+.page:has(> .route > :is(.landing,.cs,.nf)) .glass:not(.landing__name),
+.page:has(> .route > :is(.landing,.cs,.nf)) .glass:not(.landing__name) * {
+  color: var(--portfolio-accent);
+  background: none !important;
+  filter: none;
+  text-shadow: none;
+  -webkit-text-fill-color: currentColor;
+}
+.page:has(> .route > .landing) .squiggle {
+  color: var(--portfolio-accent);
+  opacity: .96;
+}
+.page:has(> .route > .landing) .squiggle > span {
+  animation: editorial-wave 5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -.11s);
+}
+@keyframes editorial-wave {
+  0%,100% { transform: translateY(-3px); }
+  50% { transform: translateY(3px); }
+}
+/* More deliberate section pacing, consistent interior title rhythm. */
+.page:has(> .route > .landing) :is(.wid,.projects,.talk) {
+  margin-top: clamp(90px, 10vw, 155px);
+}
+.page:has(> .route > .landing) .section-head {
+  margin-bottom: clamp(26px, 4vw, 52px);
+}
+.page:has(> .route > .landing) :is(.wid,.projects) .section-head {
+  padding-top: clamp(25px, 3.5vw, 44px);
+  border-top: 1px solid var(--portfolio-rule);
+}
+.page:has(> .route > .landing) :is(.about__grid,.wid__grid) {
+  column-gap: clamp(32px, 6vw, 94px);
+}
+.page:has(> .route > .landing) .about__grid { margin-top: clamp(25px, 4vw, 64px); }
+.page:has(> .route > .landing) .about__photo-sel {
+  border-radius: 20px;
+  box-shadow: 0 10px 30px #20220d38;
+}
+.page:has(> .route > .landing) .about__photo-sel > img.about__photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: 100%;
+  translate: none; object-fit: cover; object-position: center 30%;
+  transform: scale(1.12); transform-origin: center bottom;
+}
+.page:has(> .route > .landing) .about__flower { width: clamp(115px, 12vw, 165px); }
+.page:has(> .route > .landing) :is(.switcher,.offer-tabs) {
+  border-bottom: 1px solid var(--portfolio-rule);
+  gap: 10px 22px;
+}
+.page:has(> .route > .landing) :is(.switcher__tab,.offer-tab) {
+  min-height: 40px;
+  color: var(--portfolio-ink);
+}
+.page:has(> .route > .landing) :is(.switcher__tab,.offer-tab).is-on { color: var(--portfolio-accent); }
+.page:has(> .route > .landing) :is(.org,.now,.steps) {
+  color: #e1e594;
+}
+.page:has(> .route > .landing) :is(.about,.wid,.talk) .body {
+  line-height: 1.65;
+  max-width: 60ch;
+}
+/* Quiet surfaces: only one chosen item gets a container. Gallery and credential
+   art remain unchanged; no glass layers framing glass layers. */
+.page:has(> .route > :is(.landing,.cs)) :is(.panel,.photo-gallery) {
+  background: var(--portfolio-raised);
+  border: 1px solid var(--portfolio-rule);
+  border-radius: 18px;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.page:has(> .route > .landing) .photo-gallery { padding: 8px; }
+.page:has(> .route > .landing) .photo-gallery__frame { border-radius: 12px; }
+.page:has(> .route > .landing) .photo-gallery::after { background: none; }
+.page:has(> .route > .landing) .row-item {
+  padding: 17px 6px;
+  border-bottom-color: var(--portfolio-rule);
+}
+.page:has(> .route > .landing) .row-item:hover { padding-left: 12px; }
+.page:has(> .route > .landing) .row-item__title { color: var(--portfolio-accent); opacity: 1; }
+.page:has(> .route > :is(.landing,.cs)) .chip {
+  background: transparent;
+  color: var(--portfolio-ink);
+  border: 1px solid #f6efe64d;
+  font-weight: 400;
+}
+.page:has(> .route > :is(.landing,.cs)) .chip--pink {
+  background: #efb8d0;
+  color: #3a0a1e;
+  border-color: transparent;
+}
+.page:has(> .route > .landing) .mini:not(.mini--main) {
+  border-color: #f6efe64d;
+}
+/* Feature art is the card, not an additional decorative glass enclosure. */
+.page:has(> .route > .landing) .pcards { gap: clamp(20px, 2.6vw, 36px); }
+.page:has(> .route > .landing) .pcard,
+.page:has(> .route > .landing) .pcard:hover {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  transform: none;
+}
+.page:has(> .route > .landing) .pcard::after { display: none; }
+.page:has(> .route > .landing) .pcard__link {
+  padding: 0;
+  border-radius: 16px;
+}
+.page:has(> .route > .landing) .pcard__info {
+  padding: 20px 0 4px;
+  gap: 18px;
+}
+.page:has(> .route > .landing) .pcard__name {
+  color: var(--portfolio-accent);
+  font-size: clamp(30px, 3.2vw, 46px);
+  margin-bottom: 8px;
+}
+.page:has(> .route > .landing) .pcard__tagline {
+  color: var(--portfolio-ink);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.page:has(> .route > .landing) .project-mockup { border-radius: 18px; }
+.page:has(> .route > .landing) .projects__flower {
+  width: clamp(70px, 9vw, 112px);
+  z-index: 0;
+  top: -24px;
+}
+/* Contact keeps the whimsical handset but the form feels like the same system. */
+.page:has(> .route > .landing) .talk__body { padding-top: clamp(12px, 3vw, 40px); }
+.page:has(> .route > .landing) .field {
+  border-radius: 14px;
+  background: #353821;
+  border: 1px solid #f6efe64d;
+  box-shadow: none;
+}
+.page:has(> .route > .landing) .field:focus {
+  outline: 2px solid var(--portfolio-accent);
+  outline-offset: 2px;
+  border-color: transparent;
+  background: #353821;
+  box-shadow: none;
+}
+.page:has(> .route > :is(.landing,.cs,.nf)) .footer {
+  opacity: 1;
+  color: #e2dac6;
+  border-top-color: var(--portfolio-rule);
+}
+@media (max-width: 860px) {
+  .page:has(> .route > .landing) .landing__name { filter: url(#glass-md); }
+  .page:has(> .route > .landing) .about__grid { margin-top: 24px; }
+}
+@media (max-width: 560px) {
+  .page:has(> .route > .landing) .landing__zebra { width: 100px; }
+  .page:has(> .route > .landing) .landing__leopard { width: 115px; }
+  .page:has(> .route > .landing) .about__flower { width: 110px; left: -20px; bottom: -20px; }
+  .page:has(> .route > .landing) .projects__flower { width: 72px; right: 12px; top: -18px; }
+  .page:has(> .route > .landing) .talk__title { white-space: normal; }
+  .page:has(> .route > .landing) :is(.switcher,.offer-tabs) { gap: 6px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page:has(> .route > :is(.landing,.cs,.nf)) :is(.squiggle > span,.float,.sway,.landing__scroll span) {
+    animation: none;
+  }
+}

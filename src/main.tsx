@@ -1,3 +1,4 @@
+import { DoableEditorial } from "./pages/DoableEditorial";
 import { AiMendCase } from "./pages/AiMendCase";
 import { BridgeMindEditorial } from "./pages/BridgeMindEditorial";
 import React from "react";
@@ -8,6 +9,8 @@ import "@fontsource/space-mono/latin-700.css";
 import "@fontsource/instrument-sans/latin-400.css";
 import "@fontsource/instrument-sans/latin-600.css";
 import "./styles.css";
+import "./portfolioRefinement.css";
+
 import { Router, useRoute } from "./router";
 import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
@@ -15,12 +18,16 @@ import { GlassDefs } from "./components/GlassDefs";
 import { WORK } from "./content";
 import { BudgetBuddy, CafeLuna, FeaturedCaseStudy, Home, NotFound } from "./pages/Pages";
 
+import "./inkPortfolio.css";
+
 function Routes() {
   const { path } = useRoute();
   const p = path.replace(/\/+$/, "") || "/";
+
   const project = WORK.find(({ slug }) => p === `/work/${slug}`);
   const page = project?.slug === "bridgemind" ? <BridgeMindEditorial project={project} />
     : project?.slug === "aimend" ? <AiMendCase />
+    : project?.slug === "doable" ? <DoableEditorial />
     : project ? <FeaturedCaseStudy project={project} />
     : p === "/" ? <Home />
     : p === "/work/cafe-luna" ? <CafeLuna />

@@ -1,0 +1,8 @@
+.project-mockup.doable-featured-preview { background: #FE963C; display:grid; place-items:center; }
+.doable-featured-phones { display:flex; align-items:center; justify-content:center; width:100%; height:100%; padding:8% 3%; }
+.doable-featured-phones img { display:block; width:29%; height:auto; max-height:100%; object-fit:contain; flex:none; filter:drop-shadow(0 8px 7px #14141427); transition:transform .55s cubic-bezier(.22,.75,.25,1); }
+.doable-featured-left { transform:translate(15%,4%) rotate(-10deg); z-index:1; }
+.doable-featured-right { transform:translate(-15%,4%) rotate(10deg); z-index:1; }
+.doable-featured-main { transform:translateY(-4%) scale(1.07); z-index:3; }
+.pcard__link:is(:hover,:focus-visible) .doable-featured-main { transform:translateY(-7%) scale(1.07); }
+@media(prefers-reduced-motion:reduce){.doable-featured-phones img{transition:none}.pcard__link:is(:hover,:focus-visible) .doable-featured-main{transform:translateY(-4%) scale(1.07)}}

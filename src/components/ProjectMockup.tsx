@@ -1,7 +1,20 @@
 import type { WorkProject } from "../content";
 import { Img } from "./ui";
+import "./doableFeaturedPreview.css";
 
 export function ProjectMockup({ project, hero = false }: { project: WorkProject; hero?: boolean }) {
+  if (project.slug === "doable") {
+    const base = "/images/projects/doable-editorial/approved-device-";
+    return (
+      <div className={`project-mockup doable-featured-preview${hero ? " project-mockup--hero" : ""}`} role="img" aria-label="Doable solution: discovery, welcome and community garden screens">
+        <div className="doable-featured-phones" aria-hidden="true">
+          <img className="doable-featured-left" src={`${base}discovery.webp`} alt="" />
+          <img className="doable-featured-main" src={`${base}welcome.webp`} alt="" />
+          <img className="doable-featured-right" src={`${base}garden.webp`} alt="" />
+        </div>
+      </div>
+    );
+  }
   if (project.display === "extension") {
     return (
       <div className={`project-mockup${hero ? " project-mockup--hero" : ""}`}>
